@@ -1,0 +1,200 @@
+---
+import { doctor } from '../data/doctor';
+---
+
+<div
+  id="booking-drawer"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Request an appointment with Dr. Pritesh Jain"
+  class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300"
+>
+  <div
+    id="booking-drawer-backdrop"
+    data-close-booking
+    class="absolute inset-0 bg-ink/55 backdrop-blur-[2px]"
+  ></div>
+
+  <aside
+    id="booking-drawer-panel"
+    class="relative ml-auto h-full w-full max-w-[460px] bg-linen text-ink flex flex-col translate-x-full transition-transform duration-400"
+    style="transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);"
+  >
+    <div class="px-6 py-5 rule-b flex items-center justify-between">
+      <div>
+        <p class="kicker text-brass">Appointment Desk</p>
+        <h2 class="font-display text-[1.5rem] leading-tight mt-0.5">Book a Consultation</h2>
+      </div>
+      <button
+        type="button"
+        data-close-booking
+        aria-label="Close appointment drawer"
+        class="p-2 -mr-2 text-ink/70 hover:text-ink cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mode Switcher -->
+    <div class="px-6 pt-5">
+      <div class="grid grid-cols-2 border border-[rgba(24,26,24,0.18)] rounded-[2px] p-1 bg-stone">
+        <button
+          id="tab-clinic"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="cursor-pointer py-2.5 text-[0.85rem] font-medium rounded-[1px] bg-ink text-linen transition-colors"
+        >
+          In-Clinic Visit
+        </button>
+        <button
+          id="tab-video"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="cursor-pointer py-2.5 text-[0.85rem] font-medium rounded-[1px] text-slate-muted transition-colors"
+        >
+          Video Consult
+        </button>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form id="booking-form" class="px-6 py-6 flex-1 overflow-y-auto flex flex-col gap-5">
+      <input type="hidden" id="booking-mode" value="clinic" />
+
+      <div id="video-consult-note" class="hidden p-4 bg-stone border-l-2 border-brass text-[0.88rem] text-ink/85">
+        <p class="font-medium text-ink">Online Video Consultation (UPI → Google Meet)</p>
+        <p class="mt-1">
+          Submit your details on WhatsApp. Our desk will share the UPI payment details, verify your screenshot, and send your private Google Meet slot along with post-consultation signed e-prescription guidelines.
+        </p>
+      </div>
+
+      <div>
+        <label for="pt-name" class="kicker text-slate-muted block mb-1.5">Patient Full Name</label>
+        <input
+          id="pt-name"
+          type="text"
+          required
+          placeholder="e.g., Ramesh Sharma"
+          class="w-full bg-transparent border border-[rgba(24,26,24,0.22)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.95rem] rounded-[2px]"
+        />
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="pt-age" class="kicker text-slate-muted block mb-1.5">Age / Gender</label>
+          <input
+            id="pt-age"
+            type="text"
+            placeholder="e.g., 42 / M"
+            class="w-full bg-transparent border border-[rgba(24,26,24,0.22)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.95rem] rounded-[2px]"
+          />
+        </div>
+        <div>
+          <label for="pt-phone" class="kicker text-slate-muted block mb-1.5">Mobile Number</label>
+          <input
+            id="pt-phone"
+            type="tel"
+            required
+            placeholder="10-digit number"
+            class="w-full bg-transparent border border-[rgba(24,26,24,0.22)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.95rem] rounded-[2px]"
+          />
+        </div>
+      </div>
+
+      <div id="clinic-slot-group">
+        <label class="kicker text-slate-muted block mb-2">Preferred OPD Session (Mon–Sun)</label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="cursor-pointer border border-[rgba(24,26,24,0.2)] has-[:checked]:border-pine has-[:checked]:bg-stone p-3 rounded-[2px] block">
+            <input type="radio" name="slot" value="Morning (9:00 AM – 3:00 PM, Mon–Sun)" checked class="sr-only" />
+            <span class="block text-[0.875rem] font-medium">Morning</span>
+            <span class="block kicker text-[10px] text-slate-muted mt-0.5">9:00 AM – 3:00 PM · Mon–Sun</span>
+          </label>
+          <label class="cursor-pointer border border-[rgba(24,26,24,0.2)] has-[:checked]:border-pine has-[:checked]:bg-stone p-3 rounded-[2px] block">
+            <input type="radio" name="slot" value="Evening (5:00 PM – 7:30 PM, Mon–Sat)" class="sr-only" />
+            <span class="block text-[0.875rem] font-medium">Evening</span>
+            <span class="block kicker text-[10px] text-slate-muted mt-0.5">5:00 PM – 7:30 PM · Mon–Sat</span>
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <label for="pt-concern" class="kicker text-slate-muted block mb-1.5">Primary Concern</label>
+        <select
+          id="pt-concern"
+          class="w-full bg-linen border border-[rgba(24,26,24,0.22)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.95rem] rounded-[2px]"
+        >
+          <option value="Kidney Stone / Flank Pain">Kidney Stone / Flank Pain</option>
+          <option value="Prostate / Urinary Flow / Nighttime Urination">Prostate / Urinary Flow / Nocturia</option>
+          <option value="DJ Stent / Follow-up / Report Review">DJ Stent / Follow-up / Report Review</option>
+          <option value="Urethral Stricture / Reconstructive Care">Urethral Stricture / Reconstructive</option>
+          <option value="Andrology / Male Infertility">Andrology / Male Infertility</option>
+          <option value="Female Urology / Recurrent UTI">Female Urology / Recurrent UTI</option>
+          <option value="General Urology / Second Opinion">General Urology / Second Opinion</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="pt-notes" class="kicker text-slate-muted block mb-1.5">Brief Note (Optional)</label>
+        <textarea
+          id="pt-notes"
+          rows="2"
+          placeholder="Recent ultrasound, stone size, or preferred date..."
+          class="w-full bg-transparent border border-[rgba(24,26,24,0.22)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.95rem] rounded-[2px] resize-none"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="mt-auto cursor-pointer w-full bg-pine hover:bg-pine-hover text-linen font-medium py-3.5 px-5 rounded-[2px] transition-colors flex items-center justify-center gap-2.5"
+      >
+        <span>Confirm Request via WhatsApp</span>
+        <span>→</span>
+      </button>
+
+      <p class="text-[0.76rem] text-slate-muted leading-snug text-center">
+        Or call clinic reception directly at{' '}
+        <a href={doctor.contact.phoneHref} class="text-ink underline underline-offset-2">
+          {doctor.contact.phoneDisplay}
+        </a>
+        . For acute fever with severe pain or urinary retention, visit emergency care immediately.
+      </p>
+    </form>
+  </aside>
+</div>
+
+<script define:vars={{ waNumber: doctor.contact.whatsappNumber }}>
+  const form = document.getElementById('booking-form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const mode = document.getElementById('booking-mode')?.value || 'clinic';
+    const name = document.getElementById('pt-name')?.value?.trim() || '';
+    const age = document.getElementById('pt-age')?.value?.trim() || 'Not specified';
+    const phone = document.getElementById('pt-phone')?.value?.trim() || '';
+    const concern = document.getElementById('pt-concern')?.value || '';
+    const notes = document.getElementById('pt-notes')?.value?.trim() || '';
+    const slotEl = document.querySelector('input[name="slot"]:checked');
+    const slot = mode === 'video' ? 'Online Video Consultation (Google Meet)' : (slotEl?.value || '');
+
+    const lines = [
+      mode === 'video'
+        ? 'Hello Dr. Pritesh Jain Clinic, I would like to book an *Online Video Consultation*.'
+        : 'Hello Dr. Pritesh Jain Clinic, I would like to request an *In-Clinic Appointment*.',
+      '',
+      `Patient: ${name}`,
+      `Age/Gender: ${age}`,
+      `Phone: ${phone}`,
+      `Preference: ${slot}`,
+      `Concern: ${concern}`,
+      notes ? `Note: ${notes}` : '',
+    ].filter(Boolean);
+
+    const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+</script>

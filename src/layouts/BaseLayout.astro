@@ -1,0 +1,242 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AppointmentDrawer from '../components/AppointmentDrawer.astro';
+import { doctor } from '../data/doctor';
+
+interface Props {
+  title: string;
+  description: string;
+  faqSchema?: { question: string; answer: string }[];
+  breadcrumbs?: { name: string; url: string }[];
+}
+
+const { title, description, faqSchema, breadcrumbs } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImageUrl = new URL(doctor.images.ogImage, Astro.site).toString();
+
+const physicianSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Physician', 'MedicalClinic'],
+  name: doctor.name,
+  alternateName: doctor.nameHi,
+  description:
+    'Consultant Urologist in Jodhpur (MS, MCh Urology IPGMER, DNB GU Surgery, RMC 28060). Kidney stone surgery (URSL, PCNL), prostate care, reconstructive urology, and online video consultation.',
+  url: Astro.site?.toString(),
+  telephone: '+918824264532',
+  medicalSpecialty: 'Urology',
+  identifier: doctor.rmcNumber,
+  image: ogImageUrl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${doctor.address.line1}, ${doctor.address.landmark}`,
+    addressLocality: doctor.address.city,
+    addressRegion: doctor.address.state,
+    postalCode: doctor.address.pincode,
+    addressCountry: 'IN',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: doctor.address.geo.lat,
+    longitude: doctor.address.geo.lng,
+  },
+  openingHoursSpecification: doctor.hours.schemaSpecs.map((spec) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: spec.days,
+    opens: spec.opens,
+    closes: spec.closes,
+  })),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: doctor.ratings.googleScore,
+    reviewCount: doctor.ratings.googleCount,
+  },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'IPGMER Kolkata' },
+    { '@type': 'CollegeOrUniversity', name: 'All India Institute of Medical Sciences, Jodhpur' },
+    { '@type': 'CollegeOrUniversity', name: 'JLN Medical College, Ajmer' },
+    { '@type': 'CollegeOrUniversity', name: 'Dr. SN Medical College, Jodhpur' },
+  ],
+  sameAs: [doctor.socials.youtube, doctor.socials.instagram],
+};
+
+const faqJsonLd = faqSchema?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqSchema.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    }
+  : null;
+
+const breadcrumbJsonLd = breadcrumbs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((b, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: b.name,
+        item: new URL(b.url, Astro.site).toString(),
+      })),
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F6F4EF" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Newsreader + Instrument Sans + IBM Plex Mono + Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+Devanagari:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(physicianSchema)} />
+    {faqJsonLd && <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />}
+    {breadcrumbJsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+    )}
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-linen text-ink pb-[64px] md:pb-0">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <AppointmentDrawer />
+
+    <script>
+      // 1. Subtle Editorial Scroll Reveal
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 2. Global History-API friendly Drawer Controller (mobile back button closes drawer)
+      const drawer = document.getElementById('booking-drawer');
+      const panel = document.getElementById('booking-drawer-panel');
+      const backdrop = document.getElementById('booking-drawer-backdrop');
+      const tabClinic = document.getElementById('tab-clinic');
+      const tabVideo = document.getElementById('tab-video');
+      const modeInput = document.getElementById('booking-mode') as HTMLInputElement | null;
+      const slotGroup = document.getElementById('clinic-slot-group');
+      const videoNote = document.getElementById('video-consult-note');
+
+      function setMode(mode: 'clinic' | 'video') {
+        if (!modeInput || !tabClinic || !tabVideo || !slotGroup || !videoNote) return;
+        modeInput.value = mode;
+        const isVideo = mode === 'video';
+        tabClinic.setAttribute('aria-selected', String(!isVideo));
+        tabVideo.setAttribute('aria-selected', String(isVideo));
+        tabClinic.classList.toggle('bg-ink', !isVideo);
+        tabClinic.classList.toggle('text-linen', !isVideo);
+        tabClinic.classList.toggle('text-slate-muted', isVideo);
+        tabVideo.classList.toggle('bg-ink', isVideo);
+        tabVideo.classList.toggle('text-linen', isVideo);
+        tabVideo.classList.toggle('text-slate-muted', !isVideo);
+        slotGroup.classList.toggle('hidden', isVideo);
+        videoNote.classList.toggle('hidden', !isVideo);
+      }
+
+      function openDrawer(mode: 'clinic' | 'video' = 'clinic', pushHistory = true) {
+        if (!drawer || !panel || !backdrop) return;
+        setMode(mode);
+        drawer.classList.remove('pointer-events-none', 'opacity-0');
+        drawer.setAttribute('aria-hidden', 'false');
+        panel.classList.remove('translate-x-full');
+        document.body.classList.add('overlay-open');
+        if (pushHistory && window.location.hash !== '#book') {
+          history.pushState({ overlay: 'booking' }, '', '#book');
+        }
+      }
+
+      function closeDrawer(popHistory = false) {
+        if (!drawer || !panel) return;
+        drawer.classList.add('pointer-events-none', 'opacity-0');
+        drawer.setAttribute('aria-hidden', 'true');
+        panel.classList.add('translate-x-full');
+        document.body.classList.remove('overlay-open');
+        if (popHistory && window.location.hash === '#book') {
+          history.back();
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (!target) return;
+        const trigger = target.closest('[data-open-booking]') as HTMLElement | null;
+        if (trigger) {
+          e.preventDefault();
+          const mode = (trigger.dataset.mode === 'video' ? 'video' : 'clinic') as 'clinic' | 'video';
+          openDrawer(mode);
+          return;
+        }
+        if (target.closest('[data-close-booking]')) {
+          e.preventDefault();
+          closeDrawer(true);
+        }
+      });
+
+      tabClinic?.addEventListener('click', () => setMode('clinic'));
+      tabVideo?.addEventListener('click', () => setMode('video'));
+
+      window.addEventListener('popstate', () => {
+        if (drawer && drawer.getAttribute('aria-hidden') === 'false') {
+          closeDrawer(false);
+        }
+        const modal = document.getElementById('video-lightbox');
+        if (modal && !modal.classList.contains('hidden')) {
+          const frame = document.getElementById('video-lightbox-frame');
+          if (frame) frame.innerHTML = '';
+          modal.classList.add('hidden');
+          document.body.classList.remove('overlay-open');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (drawer && drawer.getAttribute('aria-hidden') === 'false') closeDrawer(true);
+        }
+      });
+    </script>
+  </body>
+</html>

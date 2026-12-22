@@ -1,0 +1,66 @@
+---
+interface Props {
+  name: 'google' | 'youtube' | 'instagram' | 'justdial' | 'whatsapp' | 'stars';
+  class?: string;
+}
+
+const { name, class: cls = 'w-4 h-4' } = Astro.props;
+---
+
+{name === 'google' && (
+  <svg viewBox="0 0 24 24" class:list={[cls, 'shrink-0']} aria-hidden="true">
+    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
+    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
+    <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
+    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
+  </svg>
+)}
+
+{name === 'youtube' && (
+  <svg viewBox="0 0 24 24" class:list={[cls, 'shrink-0']} aria-hidden="true">
+    <path fill="#FF0000" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8z" />
+    <path fill="#FFFFFF" d="M9.6 15.6V8.4L15.8 12l-6.2 3.6z" />
+  </svg>
+)}
+
+{name === 'instagram' && (
+  <span
+    class:list={[
+      cls,
+      'inline-flex items-center justify-center rounded-[5px] shrink-0 text-white',
+    ]}
+    style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" class="w-[68%] h-[68%]">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  </span>
+)}
+
+{name === 'justdial' && (
+  <span
+    class="inline-flex items-center justify-center px-1.5 py-0.5 rounded-[3px] text-[10px] font-bold leading-none tracking-tight text-white bg-[#F26522] shrink-0"
+    aria-hidden="true"
+  >
+    Jd
+  </span>
+)}
+
+{name === 'whatsapp' && (
+  <svg viewBox="0 0 24 24" class:list={[cls, 'shrink-0']} fill="#25D366" aria-hidden="true">
+    <path d="M12.04 2a9.94 9.94 0 0 0-8.49 15.14L2 22l5.02-1.32A9.94 9.94 0 1 0 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
+  </svg>
+)}
+
+{name === 'stars' && (
+  <span class="inline-flex items-center gap-0.5 shrink-0" aria-label="5 out of 5 stars">
+    {[0, 1, 2, 3, 4].map(() => (
+      <svg viewBox="0 0 20 20" fill="#F59E0B" class={cls} aria-hidden="true">
+        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 0 0-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.447a1 1 0 0 0-1.176 0l-3.366 2.447c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 0 0-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.957z" />
+      </svg>
+    ))}
+  </span>
+)}

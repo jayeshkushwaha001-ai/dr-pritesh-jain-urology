@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandIcons from '../components/BrandIcons.astro';
+import { videos, doctor } from '../data/doctor';
+
+function extractYouTubeId(raw: string): string {
+  if (!raw) return '';
+  const trimmed = raw.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+  const match = trimmed.match(
+    /(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? match[1] : '';
+}
+
+const enriched = videos.map((v) => {
+  const ytId = extractYouTubeId(v.url);
+  const isShort = Boolean(v.isShort || /youtube\.com\/shorts\//.test(v.url));
+  const autoThumb = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : '';
+  return {
+    ...v,
+    ytId,
+    isShort,
+    displayThumb: v.thumb || autoThumb,
+    fallbackThumb: autoThumb,
+  };
+});
+---
+
+<BaseLayout
+  title="Patient Education Videos | Dr. Pritesh Jain Urology Jodhpur"
+  description="Clear Hindi and Hinglish educational videos on kidney stones, DJ stents, prostate health, and urethral stricture by Dr. Pritesh Jain (5.38M+ views)."
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Videos', url: '/videos/' }]}
+>
+  <section class="bg-linen pt-14 md:pt-20 pb-24 px-5 md:px-10">
+    <div class="max-w-[1260px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 rule-b">
+        <div>
+          <p class="kicker text-brass mb-3">YouTube & Instagram Archive</p>
+          <h1 class="display-xl">Patient Education Hub</h1>
+          <p class="mt-4 text-ink/78 max-w-[580px]">
+            {doctor.ratings.youtubeVideos} videos and {doctor.ratings.youtubeViews} views across YouTube ({doctor.socials.youtubeHandle}) plus reels on {doctor.socials.instagramHandle}.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href={doctor.socials.youtube}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-pine hover:bg-pine-hover text-linen px-5 py-3 rounded-[6px] text-[0.9rem] font-medium inline-flex items-center gap-2 transition-colors"
+          >
+            <BrandIcons name="youtube" class="w-4 h-4" />
+            <span>Visit YouTube ↗</span>
+          </a>
+          <a
+            href={doctor.socials.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-surface border border-[rgba(24,26,24,0.14)] px-5 py-3 rounded-[6px] text-[0.9rem] font-medium inline-flex items-center gap-2 hover:border-ink transition-colors"
+          >
+            <BrandIcons name="instagram" class="w-4 h-4" />
+            <span>Instagram ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {enriched.map((v) => (
+          <a
+            href={v.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="video-trigger group block"
+            data-video-id={v.ytId}
+            data-video-short={String(v.isShort)}
+            data-video-url={v.url}
+            data-video-title={v.title}
+          >
+            <div class="relative aspect-[16/10] bg-ink rounded-[8px] overflow-hidden shadow-[0_10px_28px_-18px_rgba(24,26,24,0.28)]">
+              <div class="absolute inset-0 p-5 flex flex-col justify-between bg-[linear-gradient(145deg,#181A18_0%,#24332E_100%)] text-linen">
+                <span class="kicker text-[10px] text-brass-light inline-flex items-center gap-2">
+                  <BrandIcons name={v.platform === 'Instagram Reel' ? 'instagram' : 'youtube'} class="w-3.5 h-3.5" />
+                  <span>{v.platform} · {v.duration}</span>
+                </span>
+                <p class="font-display text-[1.22rem] leading-snug" lang="hi">{v.titleHi ?? v.title}</p>
+              </div>
+              {v.displayThumb && (
+                <img
+                  src={v.displayThumb}
+                  data-fallback={v.fallbackThumb}
+                  alt={v.title}
+                  loading="lazy"
+                  onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;}else{this.remove();}"
+                  class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              )}
+              <div class="absolute inset-0 bg-ink/15 group-hover:bg-ink/25 transition-colors flex items-center justify-center">
+                <span class="w-12 h-12 rounded-full bg-linen/95 text-ink flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                  {v.ytId ? (
+                    <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="5,3 19,12 5,21" />
+                    </svg>
+                  ) : (
+                    <span class="text-sm font-medium">↗</span>
+                  )}
+                </span>
+              </div>
+            </div>
+            <p class="kicker text-[10px] text-brass mt-4">{v.category}</p>
+            <h2 class="font-display text-[1.32rem] leading-snug mt-1 text-ink group-hover:text-pine transition-colors">
+              {v.title}
+            </h2>
+            <p class="text-[0.9rem] text-slate-muted mt-1.5">{v.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightweight On-Demand Video Lightbox -->
+  <div
+    id="video-lightbox"
+    class="hidden fixed inset-0 z-50 bg-ink/88 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Video player"
+  >
+    <div id="video-lightbox-box" class="w-full max-w-[920px]">
+      <div class="flex items-center justify-between gap-4 text-linen mb-3">
+        <p id="video-lightbox-title" class="kicker text-brass-light truncate"></p>
+        <div class="flex items-center gap-5 shrink-0">
+          <a
+            id="video-lightbox-ext"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="kicker text-linen/80 hover:text-brass-light"
+          >
+            YouTube ↗
+          </a>
+          <button
+            id="video-lightbox-close"
+            type="button"
+            class="kicker text-linen hover:text-brass-light cursor-pointer"
+          >
+            Close [ESC]
+          </button>
+        </div>
+      </div>
+      <div id="video-lightbox-frame" class="aspect-video bg-ink rounded-[6px] overflow-hidden shadow-2xl"></div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const modal = document.getElementById('video-lightbox');
+  const box = document.getElementById('video-lightbox-box');
+  const frame = document.getElementById('video-lightbox-frame');
+  const titleEl = document.getElementById('video-lightbox-title');
+  const extLink = document.getElementById('video-lightbox-ext') as HTMLAnchorElement | null;
+  const closeBtn = document.getElementById('video-lightbox-close');
+
+  const closeModal = () => {
+    if (!modal || !frame) return;
+    frame.innerHTML = '';
+    modal.classList.add('hidden');
+    document.body.classList.remove('overlay-open');
+  };
+
+  document.querySelectorAll('.video-trigger').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('data-video-id') || '';
+      const url = link.getAttribute('data-video-url') || '';
+      const title = link.getAttribute('data-video-title') || '';
+      const isShort = link.getAttribute('data-video-short') === 'true';
+
+      if (!id) return;
+
+      e.preventDefault();
+      if (!modal || !box || !frame || !titleEl) return;
+
+      box.classList.toggle('max-w-[390px]', isShort);
+      box.classList.toggle('max-w-[920px]', !isShort);
+      frame.classList.toggle('aspect-[9/16]', isShort);
+      frame.classList.toggle('aspect-video', !isShort);
+
+      titleEl.textContent = title;
+      if (extLink) extLink.href = url;
+
+      const iframe = document.createElement('iframe');
+      iframe.className = 'w-full h-full';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      iframe.title = title;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+      iframe.allowFullscreen = true;
+      frame.innerHTML = '';
+      frame.appendChild(iframe);
+
+      modal.classList.remove('hidden');
+      document.body.classList.add('overlay-open');
+      history.pushState({ overlay: 'video' }, '', '#video');
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => {
+    closeModal();
+    if (window.location.hash === '#video') history.back();
+  });
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+      if (window.location.hash === '#video') history.back();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeModal();
+      if (window.location.hash === '#video') history.back();
+    }
+  });
+</script>

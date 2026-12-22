@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { doctor } from '../data/doctor';
+---
+
+<BaseLayout
+  title="Contact & Directions | Dr. Pritesh Jain Urology Clinic, Pal Rd Jodhpur"
+  description="Clinic address, OPD timings (Mon–Sat 9 AM–3 PM & 5–7:30 PM, Sun 9 AM–3 PM), phone 088242 64532, and map near Preksha Hospital, Pal Road, Jodhpur 342003."
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact/' }]}
+>
+  <section class="bg-linen pt-14 md:pt-20 pb-20 px-5 md:px-10">
+    <div class="max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-6">
+        <p class="kicker text-brass mb-3">Clinic Desk</p>
+        <h1 class="display-xl">Visit Us on Pal Road</h1>
+        <p class="mt-5 text-ink/80 text-[1rem] leading-relaxed">
+          Conveniently situated near Reliance Fresh and Preksha Hospital in Shanker Nagar, Milkman Colony, Jodhpur.
+        </p>
+
+        <div class="mt-10 rule-t divide-y divide-[rgba(24,26,24,0.12)] text-[0.96rem]">
+          <div class="py-5">
+            <p class="kicker text-slate-muted mb-1">Full Address</p>
+            <p>{doctor.address.full}</p>
+            <p class="kicker text-[10px] text-brass mt-1.5">{doctor.address.plusCode}</p>
+          </div>
+          <div class="py-5">
+            <p class="kicker text-slate-muted mb-1">OPD Timings</p>
+            <p>Monday – Saturday: {doctor.hours.morning} & {doctor.hours.evening}</p>
+            <p class="text-slate-muted text-[0.88rem] mt-0.5">{doctor.hours.closed}</p>
+          </div>
+          <div class="py-5">
+            <p class="kicker text-slate-muted mb-1">Phone / WhatsApp</p>
+            <a href={doctor.contact.phoneHref} class="text-[1.15rem] font-medium text-pine hover:underline">
+              {doctor.contact.phoneDisplay}
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <button
+            type="button"
+            data-open-booking
+            data-mode="clinic"
+            class="cursor-pointer bg-pine text-linen px-6 py-3.5 rounded-[2px] font-medium"
+          >
+            Book Appointment
+          </button>
+          <a
+            href={doctor.address.mapsQueryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="border border-[rgba(24,26,24,0.22)] px-6 py-3.5 rounded-[2px] font-medium hover:border-ink transition-colors"
+          >
+            Google Maps Directions ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-stone p-7 rounded-[2px]">
+          <p class="kicker text-brass mb-2">Same Campus</p>
+          <h2 class="font-display text-[1.5rem]">{doctor.sisterClinic.doctor}</h2>
+          <p class="text-[0.92rem] text-ink/80 mt-2">{doctor.sisterClinic.credentials}</p>
+          <p class="text-[0.86rem] text-slate-muted mt-1">{doctor.sisterClinic.rmc} · {doctor.sisterClinic.note}</p>
+        </div>
+        <div class="mt-6 bg-stone p-7 rounded-[2px]">
+          <p class="kicker text-brass mb-2">Parking & Accessibility</p>
+          <p class="text-[0.92rem] text-ink/80">
+            Located in Basement, Room No. 2, Plot No. 4 (landmark: Reliance Fresh / Preksha Hospital). Please call reception on {doctor.contact.phoneDisplay} if you need assistance locating the entrance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

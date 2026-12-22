@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { publications } from '../data/publications';
+
+const categories = [
+  'All',
+  'Laparoscopy & Stones',
+  'Female & Obs-Gyne',
+  'Transplant & Reconstruction',
+  'Oncology & Rare Cases',
+];
+---
+
+<BaseLayout
+  title="Research & 23 Indexed Publications | Dr. Pritesh Jain, Urologist"
+  description="Peer-reviewed national and international urology publications by Dr. Pritesh Jain across BMJ Case Reports, Turkish Journal of Urology, Urol Ann, and Indian J Transplant."
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Research Publications', url: '/research-publications/' }]}
+>
+  <section class="bg-linen pt-14 md:pt-20 pb-24 px-5 md:px-10">
+    <div class="max-w-[1160px] mx-auto">
+      <p class="kicker text-brass mb-3">Academic Archive · 2015–2019</p>
+      <h1 class="display-xl max-w-[780px]">23 Indexed Research Publications</h1>
+      <p class="mt-5 text-ink/78 max-w-[660px]">
+        National and international peer-reviewed clinical studies, institutional audits, and rare urological case reports authored during postgraduate and super-specialty training.
+      </p>
+
+      <!-- Minimal Filter Tabs -->
+      <div class="mt-10 flex flex-wrap gap-2.5" id="pub-filters">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-filter={cat}
+            class:list={[
+              'pub-filter-btn cursor-pointer kicker text-[10.5px] px-3.5 py-2 border rounded-[2px] transition-colors',
+              idx === 0
+                ? 'bg-ink text-linen border-ink'
+                : 'border-[rgba(24,26,24,0.2)] text-ink/75 hover:border-ink',
+            ]}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-10 rule-t divide-y divide-[rgba(24,26,24,0.12)]" id="pub-list">
+        {publications.map((pub) => (
+          <article class="pub-item py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6" data-category={pub.category}>
+            <div class="md:col-span-2 flex md:flex-col gap-3 md:gap-1">
+              <span class="kicker text-brass">{String(pub.id).padStart(2, '0')}</span>
+              <span class="kicker text-[10px] text-slate-muted">{pub.year}</span>
+            </div>
+            <div class="md:col-span-10">
+              <h2 class="font-display text-[1.28rem] leading-snug text-ink">{pub.title}</h2>
+              <p class="text-[0.88rem] text-slate-muted mt-1.5">{pub.authors}</p>
+              <div class="mt-2 flex flex-wrap items-center gap-4">
+                <span class="kicker text-[10px] text-pine">{pub.journal}</span>
+                <span class="kicker text-[10px] text-slate-muted">· {pub.category}</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll('.pub-filter-btn');
+  const items = document.querySelectorAll('.pub-item');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-filter');
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-linen', active);
+        b.classList.toggle('border-ink', active);
+        b.classList.toggle('text-ink/75', !active);
+      });
+      items.forEach((item) => {
+        const show = cat === 'All' || item.getAttribute('data-category') === cat;
+        item.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>

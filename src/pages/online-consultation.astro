@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { doctor } from '../data/doctor';
+
+const steps = [
+  {
+    num: '01',
+    title: 'Request Your Slot on WhatsApp',
+    text: 'Share patient name, age, brief concern, and any recent ultrasound, CT, PSA, or urine reports via the appointment drawer.',
+  },
+  {
+    num: '02',
+    title: 'Simple UPI Verification',
+    text: 'Receive official UPI payment details from reception. Once confirmed, send your payment screenshot on WhatsApp for quick cross-verification.',
+  },
+  {
+    num: '03',
+    title: 'Join Private Google Meet Call',
+    text: 'Receive a scheduled Google Meet link to discuss scans, symptoms, and treatment options directly with Dr. Pritesh Jain.',
+  },
+  {
+    num: '04',
+    title: 'Signed Digital Prescription',
+    text: 'After the teleconsultation, eligible medical advice and prescription PDFs bearing Dr. Pritesh Jain’s credentials and RMC 28060 registration are shared.',
+  },
+];
+---
+
+<BaseLayout
+  title="Online Urology Video Consultation | Dr. Pritesh Jain, Jodhpur"
+  description="Book an online video consultation with MCh Urologist Dr. Pritesh Jain (RMC 28060) via simple UPI booking, Google Meet, and compliant digital prescription."
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Online Consultation', url: '/online-consultation/' }]}
+>
+  <section class="bg-linen pt-14 md:pt-20 pb-24 px-5 md:px-10">
+    <div class="max-w-[1160px] mx-auto">
+      <div class="max-w-[740px]">
+        <p class="kicker text-brass mb-3">Teleconsultation · India & Follow-Up Care</p>
+        <h1 class="display-xl">Online Video Consultation</h1>
+        <p class="mt-5 text-[1.06rem] text-ink/80 leading-relaxed">
+          Speak directly with {doctor.name} ({doctor.rmcNumber}) from home for report reviews, kidney stone second opinions, prostate follow-ups, or pre-visit guidance.
+        </p>
+        <button
+          type="button"
+          data-open-booking
+          data-mode="video"
+          class="mt-8 cursor-pointer bg-pine hover:bg-pine-hover text-linen font-medium px-7 py-3.5 rounded-[2px] transition-colors"
+        >
+          Request Video Slot →
+        </button>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 rule-t pt-12">
+        {steps.map((s) => (
+          <div>
+            <p class="kicker text-brass">{s.num}</p>
+            <h2 class="font-display text-[1.35rem] mt-2">{s.title}</h2>
+            <p class="text-[0.92rem] text-ink/78 mt-2 leading-relaxed">{s.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-16 bg-stone p-7 md:p-10 rounded-[2px] border-l-2 border-pine">
+        <p class="kicker text-pine mb-2">Telemedicine Compliance Notice</p>
+        <p class="text-[0.92rem] text-ink/82 leading-relaxed max-w-[820px]">
+          Online consultations follow India’s Telemedicine Practice Guidelines. Controlled or restricted medications cannot be prescribed online, and physical examination may be required before confirming surgical plans. For emergencies — severe flank pain with high fever, inability to pass urine, or active heavy bleeding — please visit the nearest hospital emergency department immediately.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

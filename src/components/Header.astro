@@ -1,0 +1,113 @@
+---
+import { doctor } from '../data/doctor';
+
+const nav = [
+  { label: 'About', href: '/dr-pritesh-jain/' },
+  { label: 'Treatments', href: '/#treatments' },
+  { label: 'Research', href: '/research-publications/' },
+  { label: 'Videos', href: '/videos/' },
+  { label: 'Online Consult', href: '/online-consultation/' },
+];
+
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 h-[70px] bg-linen/92 backdrop-blur-md rule-b">
+  <div class="max-w-[1340px] mx-auto h-full px-5 md:px-10 flex items-center justify-between gap-6">
+    <!-- Typographic Wordmark (zero cheesy kidney clipart) -->
+    <a href="/" class="flex flex-col leading-none group shrink-0">
+      <span class="font-display text-[1.18rem] md:text-[1.28rem] tracking-[-0.015em] text-ink">
+        Dr. Pritesh Jain
+      </span>
+      <span class="kicker text-[10px] text-slate-muted mt-1">
+        Urology · Jodhpur
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-8" aria-label="Primary navigation">
+      {nav.map((item) => {
+        const isActive = item.href !== '/#treatments' && path.startsWith(item.href);
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              'text-[0.9rem] transition-colors duration-200',
+              isActive ? 'text-pine font-medium' : 'text-ink/80 hover:text-ink',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-4 shrink-0">
+      <a
+        href={doctor.contact.phoneHref}
+        class="hidden xl:inline-flex kicker text-slate-muted hover:text-ink transition-colors"
+      >
+        {doctor.contact.phoneDisplay}
+      </a>
+      <button
+        type="button"
+        data-open-booking
+        data-mode="clinic"
+        class="cursor-pointer bg-pine hover:bg-pine-hover text-linen text-[0.875rem] font-medium px-4 md:px-5 py-2.5 rounded-[2px] transition-colors duration-200"
+      >
+        Book Visit
+      </button>
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        class="lg:hidden p-2 -mr-2 text-ink cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <line x1="3" y1="8" x2="21" y2="8" />
+          <line x1="3" y1="16" x2="21" y2="16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-nav" class="hidden lg:hidden bg-linen rule-b px-5 py-6">
+    <nav class="flex flex-col divide-y divide-[rgba(24,26,24,0.09)]">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class="mobile-nav-link py-3.5 font-display text-[1.3rem] text-ink flex items-center justify-between"
+        >
+          <span>{item.label}</span>
+          <span class="kicker text-brass">→</span>
+        </a>
+      ))}
+      <a
+        href="/contact/"
+        class="mobile-nav-link py-3.5 font-display text-[1.3rem] text-ink flex items-center justify-between"
+      >
+        <span>Clinic & Directions</span>
+        <span class="kicker text-brass">→</span>
+      </a>
+    </nav>
+    <p class="kicker text-slate-muted mt-5 pt-4 rule-t">{doctor.hours.summary}</p>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-nav');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      btn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

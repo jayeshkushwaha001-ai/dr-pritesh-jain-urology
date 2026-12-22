@@ -1,0 +1,128 @@
+---
+import { doctor } from '../data/doctor';
+import { treatments } from '../data/treatments';
+---
+
+<footer class="bg-ink text-linen">
+  <!-- Visit & Timings Ledger -->
+  <div class="max-w-[1340px] mx-auto px-5 md:px-10 py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+    <div class="lg:col-span-5 flex flex-col justify-between">
+      <div>
+        <p class="kicker text-brass-light mb-3">Visit The Clinic</p>
+        <h2 class="display-md text-linen">
+          Pal Road, Jodhpur — <em>clear directions, unhurried OPD hours.</em>
+        </h2>
+
+        <div class="mt-8 space-y-6 text-[0.95rem] text-linen/85">
+          <div class="pt-5 rule-dark-t">
+            <p class="kicker text-slate-dark mb-1.5">Address</p>
+            <p>{doctor.address.line1},</p>
+            <p>{doctor.address.landmark},</p>
+            <p>{doctor.address.city}, {doctor.address.state} {doctor.address.pincode}</p>
+            <p class="kicker text-[10px] text-slate-dark mt-1.5">Plus Code: {doctor.address.plusCode}</p>
+          </div>
+
+          <div class="pt-5 rule-dark-t grid grid-cols-2 gap-6">
+            <div>
+              <p class="kicker text-slate-dark mb-1.5">OPD Timings (Mon–Sun)</p>
+              <p>{doctor.hours.morning}</p>
+              <p>{doctor.hours.evening}</p>
+              <p class="text-slate-dark text-[0.85rem] mt-1">{doctor.hours.closed}</p>
+            </div>
+            <div>
+              <p class="kicker text-slate-dark mb-1.5">Reception Desk</p>
+              <a href={doctor.contact.phoneHref} class="text-linen hover:text-brass-light transition-colors text-[1.05rem]">
+                {doctor.contact.phoneDisplay}
+              </a>
+              <p class="mt-2">
+                <a
+                  href={doctor.address.mapsQueryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="editorial-link text-brass-light text-[0.85rem]"
+                >
+                  <span>Open in Maps</span>
+                  <span>↗</span>
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <p class="pt-5 rule-dark-t text-[0.86rem] text-slate-dark">
+            Located on the same campus as <span class="text-linen/90">{doctor.sisterClinic.doctor}</span> ({doctor.sisterClinic.rmc}), {doctor.sisterClinic.note}. LGBTQ+ friendly practice.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 min-h-[300px] lg:min-h-[380px] rounded-[2px] overflow-hidden bg-ink-soft relative">
+      <iframe
+        title="Dr. Pritesh Jain Clinic Location Map"
+        src={doctor.address.mapsEmbedUrl}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="w-full h-full min-h-[320px] border-0 map-editorial"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Sitemap Footer Bar -->
+  <div class="rule-dark-t">
+    <div class="max-w-[1340px] mx-auto px-5 md:px-10 py-10 grid grid-cols-1 md:grid-cols-12 gap-8 text-[0.875rem]">
+      <div class="md:col-span-4">
+        <p class="font-display text-[1.35rem] text-linen">{doctor.name}</p>
+        <p class="kicker text-brass-light mt-1">{doctor.rmcNumber} · Urology & Endourology</p>
+        <p class="text-slate-dark mt-3 max-w-[300px] text-[0.82rem] leading-relaxed">
+          {doctor.credentialsLine}. Information on this website is educational and does not replace an in-person clinical examination.
+        </p>
+      </div>
+
+      <div class="md:col-span-4">
+        <p class="kicker text-slate-dark mb-3">Specialties</p>
+        <ul class="space-y-2 text-linen/80">
+          {treatments.map((t) => (
+            <li>
+              <a href={`/${t.slug}/`} class="hover:text-brass-light transition-colors">
+                {t.shortTitle}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <p class="kicker text-slate-dark mb-3">Practice & Links</p>
+        <ul class="space-y-2 text-linen/80">
+          <li><a href="/dr-pritesh-jain/" class="hover:text-brass-light transition-colors">About & Credentials</a></li>
+          <li><a href="/research-publications/" class="hover:text-brass-light transition-colors">23 Research Publications</a></li>
+          <li><a href="/videos/" class="hover:text-brass-light transition-colors">Patient Education Videos</a></li>
+          <li><a href="/online-consultation/" class="hover:text-brass-light transition-colors">Online Video Consultation</a></li>
+          <li><a href="/contact/" class="hover:text-brass-light transition-colors">Contact & Directions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rule-dark-t max-w-[1340px] mx-auto px-5 md:px-10 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 kicker text-[10.5px] text-slate-dark">
+      <span>© {new Date().getFullYear()} {doctor.name} · Jodhpur, Rajasthan</span>
+      <span>{doctor.rmcNumber} · Preksha Hospital Campus</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Thin Minimal Mobile Sticky Action Bar (Zero Ugly Floating Bubble Clutter) -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 h-[58px] bg-ink text-linen grid grid-cols-2 rule-dark-t">
+  <a
+    href={doctor.contact.phoneHref}
+    class="flex items-center justify-center gap-2 text-[0.86rem] font-medium border-r border-[rgba(246,244,239,0.14)]"
+  >
+    <span>Call Clinic</span>
+  </a>
+  <button
+    type="button"
+    data-open-booking
+    data-mode="clinic"
+    class="cursor-pointer flex items-center justify-center gap-2 text-[0.86rem] font-medium bg-pine text-linen"
+  >
+    <span>Book Visit</span>
+  </button>
+</div>
