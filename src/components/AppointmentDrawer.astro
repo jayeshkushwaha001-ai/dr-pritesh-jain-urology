@@ -1,5 +1,8 @@
 ---
 import { doctor } from '../data/doctor';
+
+const CLINIC_FEE = doctor.fees.clinicDisplay;
+const VIDEO_FEE = doctor.fees.videoDisplay;
 ---
 
 <div
@@ -13,184 +16,472 @@ import { doctor } from '../data/doctor';
   <div
     id="booking-drawer-backdrop"
     data-close-booking
-    class="absolute inset-0 bg-ink/55 backdrop-blur-[2px]"
+    class="absolute inset-0 bg-ink/60 backdrop-blur-[2px]"
   ></div>
 
   <aside
     id="booking-drawer-panel"
-    class="relative ml-auto h-full w-full max-w-[460px] bg-linen text-ink flex flex-col translate-x-full transition-transform duration-400"
+    class="relative ml-auto h-full w-full max-w-[470px] bg-linen text-ink flex flex-col translate-x-full transition-transform duration-400"
     style="transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);"
   >
-    <div class="px-6 py-5 rule-b flex items-center justify-between">
+    <!-- Header -->
+    <div class="px-6 py-4 rule-b flex items-center justify-between shrink-0 bg-surface">
       <div>
-        <p class="kicker text-brass">Appointment Desk</p>
-        <h2 class="font-display text-[1.5rem] leading-tight mt-0.5">Book a Consultation</h2>
+        <p class="kicker text-[11.5px] text-pine font-semibold">Appointment Desk</p>
+        <h2 class="font-display text-[1.48rem] leading-tight mt-0.5 text-ink">Book a Consultation</h2>
       </div>
       <button
         type="button"
         data-close-booking
         aria-label="Close appointment drawer"
-        class="p-2 -mr-2 text-ink/70 hover:text-ink cursor-pointer"
+        class="w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-ink hover:bg-stone transition-colors cursor-pointer shrink-0"
       >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="5" y1="5" x2="19" y2="19" />
           <line x1="19" y1="5" x2="5" y2="19" />
         </svg>
       </button>
     </div>
 
-    <!-- Mode Switcher -->
-    <div class="px-6 pt-5">
-      <div class="grid grid-cols-2 border border-[rgba(24,26,24,0.18)] rounded-[2px] p-1 bg-stone">
+    <!-- Mode Switcher (both fees visible upfront) -->
+    <div class="px-6 pt-4 shrink-0">
+      <div class="grid grid-cols-2 border border-[rgba(24,26,24,0.2)] rounded-[4px] p-1 bg-stone">
         <button
           id="tab-clinic"
           type="button"
           role="tab"
           aria-selected="true"
-          class="cursor-pointer py-2.5 text-[0.85rem] font-medium rounded-[1px] bg-ink text-linen transition-colors"
+          class="cursor-pointer py-2.5 text-[0.88rem] font-medium rounded-[2px] bg-ink text-linen transition-colors"
         >
-          In-Clinic Visit
+          In-Clinic · {CLINIC_FEE}
         </button>
         <button
           id="tab-video"
           type="button"
           role="tab"
           aria-selected="false"
-          class="cursor-pointer py-2.5 text-[0.85rem] font-medium rounded-[1px] text-slate-muted transition-colors"
+          class="cursor-pointer py-2.5 text-[0.88rem] font-medium rounded-[2px] text-ink/75 transition-colors"
         >
-          Video Consult
+          Video Consult · {VIDEO_FEE}
         </button>
       </div>
     </div>
 
-    <!-- Form -->
-    <form id="booking-form" class="px-6 py-6 flex-1 overflow-y-auto flex flex-col gap-5">
+    <!-- Form (min-h-0 + shrink-0 children prevent clipped first line bug) -->
+    <form
+      id="booking-form"
+      novalidate
+      class="px-6 py-5 flex-1 min-h-0 overflow-y-auto flex flex-col gap-4"
+    >
       <input type="hidden" id="booking-mode" value="clinic" />
 
-      <div id="video-consult-note" class="hidden p-4 bg-stone border-l-2 border-brass text-[0.88rem] text-ink/85">
-        <p class="font-medium text-ink">Online Video Consultation (UPI → Google Meet)</p>
-        <p class="mt-1">
-          Submit your details on WhatsApp. Our desk will share the UPI payment details, verify your screenshot, and send your private Google Meet slot along with post-consultation signed e-prescription guidelines.
+      <!-- Consultation Fee Banner -->
+      <div class="shrink-0 px-4 py-3 bg-surface border border-[rgba(24,26,24,0.14)] rounded-[4px] flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[0.78rem] uppercase tracking-[0.06em] font-semibold text-ink/70" id="fee-mode-label">
+            In-Clinic Consultation Fee
+          </p>
+          <p class="text-[0.84rem] text-ink/80 mt-0.5" id="fee-mode-note">
+            Payable at hospital reception
+          </p>
+        </div>
+        <span class="font-display text-[1.4rem] font-semibold text-pine shrink-0" id="fee-amount">
+          {CLINIC_FEE}
+        </span>
+      </div>
+
+      <!-- Video Consult Info Box -->
+      <div
+        id="video-consult-note"
+        class="hidden shrink-0 p-4 bg-sage/75 border-l-[3px] border-pine rounded-r-[4px] text-[0.88rem] leading-relaxed text-ink"
+      >
+        <p class="font-semibold text-ink">Online Video Consultation · {VIDEO_FEE} (UPI → Google Meet)</p>
+        <p class="mt-1 text-ink/85">
+          Send your request on WhatsApp. Our desk will share UPI payment details, verify your {VIDEO_FEE} payment screenshot, and send a private Google Meet slot with post-consultation digital prescription guidance.
         </p>
       </div>
 
-      <div>
-        <label for="pt-name" class="kicker text-slate-muted block mb-1.5">Patient Full Name</label>
+      <!-- Patient Name -->
+      <div class="shrink-0">
+        <label for="pt-name" class="text-[0.82rem] font-semibold text-ink block mb-1.5">
+          Patient Full Name <span class="text-[#B42318]" aria-hidden="true">*</span>
+        </label>
         <input
           id="pt-name"
           type="text"
           required
+          aria-required="true"
+          autocomplete="name"
           placeholder="e.g., Ramesh Sharma"
-          class="w-full bg-transparent border border-[rgba(24,26,24,0.22)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.95rem] rounded-[2px]"
+          class="w-full bg-surface border border-[rgba(24,26,24,0.28)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.96rem] rounded-[3px]"
         />
+        <p id="pt-name-error" class="hidden text-[0.8rem] text-[#B42318] mt-1 font-medium">
+          Please enter the patient’s full name.
+        </p>
       </div>
 
-      <div class="grid grid-cols-2 gap-4">
+      <!-- Separate Age & Gender -->
+      <div class="shrink-0 grid grid-cols-2 gap-3.5">
         <div>
-          <label for="pt-age" class="kicker text-slate-muted block mb-1.5">Age / Gender</label>
+          <label for="pt-age" class="text-[0.82rem] font-semibold text-ink block mb-1.5">
+            Age (Years) <span class="text-[#B42318]" aria-hidden="true">*</span>
+          </label>
           <input
             id="pt-age"
-            type="text"
-            placeholder="e.g., 42 / M"
-            class="w-full bg-transparent border border-[rgba(24,26,24,0.22)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.95rem] rounded-[2px]"
+            type="number"
+            min="0"
+            max="120"
+            required
+            aria-required="true"
+            placeholder="e.g., 45"
+            class="w-full bg-surface border border-[rgba(24,26,24,0.28)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.96rem] rounded-[3px]"
           />
+          <p id="pt-age-error" class="hidden text-[0.8rem] text-[#B42318] mt-1 font-medium">
+            Enter a valid age (0–120).
+          </p>
         </div>
         <div>
-          <label for="pt-phone" class="kicker text-slate-muted block mb-1.5">Mobile Number</label>
-          <input
-            id="pt-phone"
-            type="tel"
+          <label for="pt-gender" class="text-[0.82rem] font-semibold text-ink block mb-1.5">
+            Gender <span class="text-[#B42318]" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="pt-gender"
             required
-            placeholder="10-digit number"
-            class="w-full bg-transparent border border-[rgba(24,26,24,0.22)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.95rem] rounded-[2px]"
-          />
+            aria-required="true"
+            class="w-full bg-surface border border-[rgba(24,26,24,0.28)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.96rem] rounded-[3px]"
+          >
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+          <p id="pt-gender-error" class="hidden text-[0.8rem] text-[#B42318] mt-1 font-medium">
+            Please select gender.
+          </p>
         </div>
       </div>
 
-      <div id="clinic-slot-group">
-        <label class="kicker text-slate-muted block mb-2">Preferred OPD Session (Mon–Sun)</label>
+      <!-- Mobile Number -->
+      <div class="shrink-0">
+        <label for="pt-phone" class="text-[0.82rem] font-semibold text-ink block mb-1.5">
+          Mobile Number (WhatsApp) <span class="text-[#B42318]" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="pt-phone"
+          type="tel"
+          inputmode="numeric"
+          maxlength="14"
+          required
+          aria-required="true"
+          autocomplete="tel"
+          placeholder="10-digit mobile number"
+          class="w-full bg-surface border border-[rgba(24,26,24,0.28)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.96rem] rounded-[3px]"
+        />
+        <p id="pt-phone-error" class="hidden text-[0.8rem] text-[#B42318] mt-1 font-medium">
+          Enter a valid 10-digit Indian mobile number.
+        </p>
+      </div>
+
+      <!-- Preferred Date -->
+      <div class="shrink-0">
+        <label for="pt-date" class="text-[0.82rem] font-semibold text-ink block mb-1.5">
+          Preferred Date <span class="text-[#B42318]" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="pt-date"
+          type="date"
+          required
+          aria-required="true"
+          class="w-full bg-surface border border-[rgba(24,26,24,0.28)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.96rem] rounded-[3px]"
+        />
+        <p id="pt-date-error" class="hidden text-[0.8rem] text-[#B42318] mt-1 font-medium">
+          Please choose today or a future date.
+        </p>
+      </div>
+
+      <!-- Dynamic Time Slot Picker -->
+      <div id="clinic-slot-group" class="shrink-0">
+        <p class="text-[0.82rem] font-semibold text-ink block mb-2">
+          Preferred OPD Session <span class="text-[#B42318]" aria-hidden="true">*</span>
+        </p>
         <div class="grid grid-cols-2 gap-3">
-          <label class="cursor-pointer border border-[rgba(24,26,24,0.2)] has-[:checked]:border-pine has-[:checked]:bg-stone p-3 rounded-[2px] block">
-            <input type="radio" name="slot" value="Morning (9:00 AM – 3:00 PM, Mon–Sun)" checked class="sr-only" />
-            <span class="block text-[0.875rem] font-medium">Morning</span>
-            <span class="block kicker text-[10px] text-slate-muted mt-0.5">9:00 AM – 3:00 PM · Mon–Sun</span>
+          <label class="cursor-pointer border border-[rgba(24,26,24,0.24)] bg-surface has-[:checked]:border-pine has-[:checked]:bg-sage/60 p-3 rounded-[3px] block">
+            <input
+              id="slot-morning"
+              type="radio"
+              name="slot"
+              value="Morning (9:00 AM – 3:00 PM)"
+              checked
+              class="sr-only"
+            />
+            <span class="block text-[0.9rem] font-semibold text-ink">Morning</span>
+            <span class="block text-[0.76rem] text-ink/75 mt-0.5">9:00 AM – 3:00 PM</span>
           </label>
-          <label class="cursor-pointer border border-[rgba(24,26,24,0.2)] has-[:checked]:border-pine has-[:checked]:bg-stone p-3 rounded-[2px] block">
-            <input type="radio" name="slot" value="Evening (5:00 PM – 7:30 PM, Mon–Sat)" class="sr-only" />
-            <span class="block text-[0.875rem] font-medium">Evening</span>
-            <span class="block kicker text-[10px] text-slate-muted mt-0.5">5:00 PM – 7:30 PM · Mon–Sat</span>
+          <label
+            id="slot-evening-label"
+            class="cursor-pointer border border-[rgba(24,26,24,0.24)] bg-surface has-[:checked]:border-pine has-[:checked]:bg-sage/60 p-3 rounded-[3px] block transition-opacity"
+          >
+            <input
+              id="slot-evening"
+              type="radio"
+              name="slot"
+              value="Evening (5:00 PM – 7:30 PM)"
+              class="sr-only"
+            />
+            <span class="block text-[0.9rem] font-semibold text-ink">Evening</span>
+            <span class="block text-[0.76rem] text-ink/75 mt-0.5">5:00 PM – 7:30 PM</span>
           </label>
         </div>
+        <p id="sunday-slot-note" class="text-[0.78rem] text-ink/75 mt-1.5">
+          Mon–Sat: 9:00 AM – 3:00 PM &amp; 5:00 PM – 7:30 PM · Sun: 9:00 AM – 3:00 PM only.
+        </p>
       </div>
 
-      <div>
-        <label for="pt-concern" class="kicker text-slate-muted block mb-1.5">Primary Concern</label>
+      <!-- Primary Concern -->
+      <div class="shrink-0">
+        <label for="pt-concern" class="text-[0.82rem] font-semibold text-ink block mb-1.5">
+          Primary Concern <span class="text-[#B42318]" aria-hidden="true">*</span>
+        </label>
         <select
           id="pt-concern"
-          class="w-full bg-linen border border-[rgba(24,26,24,0.22)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.95rem] rounded-[2px]"
+          required
+          aria-required="true"
+          class="w-full bg-surface border border-[rgba(24,26,24,0.28)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.96rem] rounded-[3px]"
         >
           <option value="Kidney Stone / Flank Pain">Kidney Stone / Flank Pain</option>
           <option value="Prostate / Urinary Flow / Nighttime Urination">Prostate / Urinary Flow / Nocturia</option>
           <option value="DJ Stent / Follow-up / Report Review">DJ Stent / Follow-up / Report Review</option>
-          <option value="Urethral Stricture / Reconstructive Care">Urethral Stricture / Reconstructive</option>
+          <option value="Urethral Stricture / Reconstructive Care">Urethral Stricture / Reconstructive Care</option>
+          <option value="Laparoscopic / Uro-Oncology Evaluation">Laparoscopic / Uro-Oncology Evaluation</option>
           <option value="Andrology / Male Infertility">Andrology / Male Infertility</option>
           <option value="Female Urology / Recurrent UTI">Female Urology / Recurrent UTI</option>
           <option value="General Urology / Second Opinion">General Urology / Second Opinion</option>
         </select>
       </div>
 
-      <div>
-        <label for="pt-notes" class="kicker text-slate-muted block mb-1.5">Brief Note (Optional)</label>
+      <!-- Optional Notes -->
+      <div class="shrink-0">
+        <label for="pt-notes" class="text-[0.82rem] font-semibold text-ink block mb-1.5">
+          Brief Note (Optional)
+        </label>
         <textarea
           id="pt-notes"
           rows="2"
-          placeholder="Recent ultrasound, stone size, or preferred date..."
-          class="w-full bg-transparent border border-[rgba(24,26,24,0.22)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.95rem] rounded-[2px] resize-none"
+          placeholder="Recent ultrasound, stone size, or symptoms..."
+          class="w-full bg-surface border border-[rgba(24,26,24,0.28)] focus:border-pine outline-none px-3.5 py-2.5 text-[0.94rem] rounded-[3px] resize-none"
         ></textarea>
       </div>
 
-      <button
-        type="submit"
-        class="mt-auto cursor-pointer w-full bg-pine hover:bg-pine-hover text-linen font-medium py-3.5 px-5 rounded-[2px] transition-colors flex items-center justify-center gap-2.5"
-      >
-        <span>Confirm Request via WhatsApp</span>
-        <span>→</span>
-      </button>
+      <!-- Submit -->
+      <div class="shrink-0 pt-2">
+        <button
+          type="submit"
+          id="booking-submit-btn"
+          class="cursor-pointer w-full bg-pine hover:bg-pine-hover text-linen font-semibold py-3.5 px-5 rounded-[4px] transition-colors flex items-center justify-center gap-2 text-[0.96rem]"
+        >
+          <span id="booking-submit-label">Confirm Request via WhatsApp ({CLINIC_FEE})</span>
+          <span aria-hidden="true">→</span>
+        </button>
 
-      <p class="text-[0.76rem] text-slate-muted leading-snug text-center">
-        Or call clinic reception directly at{' '}
-        <a href={doctor.contact.phoneHref} class="text-ink underline underline-offset-2">
-          {doctor.contact.phoneDisplay}
-        </a>
-        . For acute fever with severe pain or urinary retention, visit emergency care immediately.
-      </p>
+        <p class="text-[0.76rem] text-ink/75 leading-relaxed mt-2.5 text-center">
+          Your details open directly in WhatsApp only to coordinate your appointment — we do not store them on this website. Avoid sharing sensitive IDs here.
+        </p>
+
+        <p class="text-[0.78rem] text-ink/75 leading-snug text-center mt-2 pb-4">
+          Or call reception at{' '}
+          <a href={doctor.contact.phoneHref} class="text-ink font-semibold underline underline-offset-2">
+            {doctor.contact.phoneDisplay}
+          </a>
+          . For severe fever with flank pain or urinary retention, visit emergency care immediately.
+        </p>
+      </div>
     </form>
   </aside>
 </div>
 
-<script define:vars={{ waNumber: doctor.contact.whatsappNumber }}>
+<script
+  define:vars={{
+    waNumber: doctor.contact.whatsappNumber,
+    clinicFee: CLINIC_FEE,
+    videoFee: VIDEO_FEE,
+    videoWindow: doctor.onlineConsult.preferredWindow,
+  }}
+>
   const form = document.getElementById('booking-form');
+  const modeInput = document.getElementById('booking-mode');
+  const feeLabel = document.getElementById('fee-mode-label');
+  const feeNote = document.getElementById('fee-mode-note');
+  const feeAmount = document.getElementById('fee-amount');
+  const submitLabel = document.getElementById('booking-submit-label');
+  const dateInput = document.getElementById('pt-date');
+  const morningRadio = document.getElementById('slot-morning');
+  const eveningRadio = document.getElementById('slot-evening');
+  const eveningLabel = document.getElementById('slot-evening-label');
+  const sundayNote = document.getElementById('sunday-slot-note');
+  const concernSelect = document.getElementById('pt-concern');
+  const nameInput = document.getElementById('pt-name');
+  const ageInput = document.getElementById('pt-age');
+  const genderSelect = document.getElementById('pt-gender');
+  const phoneInput = document.getElementById('pt-phone');
+
+  const pad = (n) => String(n).padStart(2, '0');
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+  if (dateInput) {
+    dateInput.min = todayStr;
+    if (!dateInput.value) dateInput.value = todayStr;
+  }
+
+  const SLUG_TO_CONCERN = {
+    'kidney-stone-treatment-jodhpur': 'Kidney Stone / Flank Pain',
+    'prostate-treatment-jodhpur': 'Prostate / Urinary Flow / Nighttime Urination',
+    'urethral-stricture-reconstructive-urology': 'Urethral Stricture / Reconstructive Care',
+    'laparoscopic-uro-oncology-jodhpur': 'Laparoscopic / Uro-Oncology Evaluation',
+    'andrology-male-infertility': 'Andrology / Male Infertility',
+    'female-urology-diagnostics': 'Female Urology / Recurrent UTI',
+  };
+
+  function preselectConcern(explicitConcern) {
+    if (!concernSelect) return;
+    if (explicitConcern && [...concernSelect.options].some((o) => o.value === explicitConcern)) {
+      concernSelect.value = explicitConcern;
+      return;
+    }
+    const path = window.location.pathname;
+    for (const [slug, label] of Object.entries(SLUG_TO_CONCERN)) {
+      if (path.includes(slug)) {
+        concernSelect.value = label;
+        return;
+      }
+    }
+  }
+
+  function updateSundaySlot() {
+    if (!dateInput || !eveningRadio || !morningRadio || !eveningLabel || !sundayNote) return;
+    const val = dateInput.value;
+    if (!val) return;
+    const [y, m, d] = val.split('-').map(Number);
+    const isSunday = new Date(y, m - 1, d).getDay() === 0;
+    eveningRadio.disabled = isSunday;
+    eveningLabel.classList.toggle('opacity-40', isSunday);
+    eveningLabel.classList.toggle('pointer-events-none', isSunday);
+    if (isSunday) {
+      morningRadio.checked = true;
+      sundayNote.textContent = 'Sunday selected: Morning OPD only (9:00 AM – 3:00 PM).';
+      sundayNote.classList.add('font-semibold', 'text-pine');
+    } else {
+      sundayNote.textContent = 'Mon–Sat: 9:00 AM – 3:00 PM & 5:00 PM – 7:30 PM · Sun: 9:00 AM – 3:00 PM only.';
+      sundayNote.classList.remove('font-semibold', 'text-pine');
+    }
+  }
+
+  function syncFeeUI() {
+    const isVideo = modeInput?.value === 'video';
+    if (feeLabel) feeLabel.textContent = isVideo ? 'Online Video Consultation Fee' : 'In-Clinic Consultation Fee';
+    if (feeNote) {
+      feeNote.textContent = isVideo
+        ? 'Paid via UPI before Google Meet link'
+        : 'Payable at hospital reception';
+    }
+    if (feeAmount) {
+      feeAmount.textContent = isVideo ? videoFee : clinicFee;
+    }
+    if (submitLabel) {
+      submitLabel.textContent = `Confirm Request via WhatsApp (${isVideo ? videoFee : clinicFee})`;
+    }
+  }
+
+  function setError(input, errId, show) {
+    const err = document.getElementById(errId);
+    if (err) err.classList.toggle('hidden', !show);
+    if (input) input.classList.toggle('border-[#B42318]', show);
+    return !show;
+  }
+
+  function cleanIndianMobile(raw) {
+    let digits = (raw || '').replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+    if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+    return digits;
+  }
+
+  preselectConcern();
+  updateSundaySlot();
+  syncFeeUI();
+
+  dateInput?.addEventListener('change', () => {
+    updateSundaySlot();
+    setError(dateInput, 'pt-date-error', !dateInput.value || dateInput.value < todayStr);
+  });
+
+  nameInput?.addEventListener('input', () => setError(nameInput, 'pt-name-error', false));
+  ageInput?.addEventListener('input', () => setError(ageInput, 'pt-age-error', false));
+  genderSelect?.addEventListener('change', () => setError(genderSelect, 'pt-gender-error', false));
+  phoneInput?.addEventListener('input', () => setError(phoneInput, 'pt-phone-error', false));
+
+  document.getElementById('tab-clinic')?.addEventListener('click', () => setTimeout(syncFeeUI, 0));
+  document.getElementById('tab-video')?.addEventListener('click', () => setTimeout(syncFeeUI, 0));
+  document.querySelectorAll('[data-open-booking]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      preselectConcern(btn.getAttribute('data-concern') || '');
+      setTimeout(() => {
+        syncFeeUI();
+        updateSundaySlot();
+      }, 0);
+    });
+  });
+
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const mode = document.getElementById('booking-mode')?.value || 'clinic';
-    const name = document.getElementById('pt-name')?.value?.trim() || '';
-    const age = document.getElementById('pt-age')?.value?.trim() || 'Not specified';
-    const phone = document.getElementById('pt-phone')?.value?.trim() || '';
-    const concern = document.getElementById('pt-concern')?.value || '';
+
+    const name = nameInput?.value?.trim() || '';
+    const ageRaw = ageInput?.value?.trim() || '';
+    const ageNum = Number(ageRaw);
+    const gender = genderSelect?.value || '';
+    const cleanedPhone = cleanIndianMobile(phoneInput?.value || '');
+    const dateVal = dateInput?.value || '';
+    const concern = concernSelect?.value || '';
     const notes = document.getElementById('pt-notes')?.value?.trim() || '';
+
+    const okName = setError(nameInput, 'pt-name-error', name.length < 2);
+    const okAge = setError(ageInput, 'pt-age-error', ageRaw === '' || Number.isNaN(ageNum) || ageNum < 0 || ageNum > 120);
+    const okGender = setError(genderSelect, 'pt-gender-error', !gender);
+    const okPhone = setError(phoneInput, 'pt-phone-error', !/^[6-9]\d{9}$/.test(cleanedPhone));
+    const okDate = setError(dateInput, 'pt-date-error', !dateVal || dateVal < todayStr);
+
+    if (!(okName && okAge && okGender && okPhone && okDate)) {
+      const firstErr = form.querySelector('.border-\\[\\#B42318\\]');
+      firstErr?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      firstErr?.focus();
+      return;
+    }
+
+    const mode = modeInput?.value || 'clinic';
+    const isVideo = mode === 'video';
     const slotEl = document.querySelector('input[name="slot"]:checked');
-    const slot = mode === 'video' ? 'Online Video Consultation (Google Meet)' : (slotEl?.value || '');
+    const slotText = isVideo
+      ? videoWindow
+      : (slotEl?.value || 'Morning (9:00 AM – 3:00 PM)');
+    const feeLine = isVideo
+      ? `${videoFee} (via UPI before Google Meet link)`
+      : `${clinicFee} (payable at reception)`;
+    const [y, m, d] = dateVal.split('-');
+    const formattedDate = `${d}-${m}-${y}`;
 
     const lines = [
-      mode === 'video'
+      isVideo
         ? 'Hello Dr. Pritesh Jain Clinic, I would like to book an *Online Video Consultation*.'
         : 'Hello Dr. Pritesh Jain Clinic, I would like to request an *In-Clinic Appointment*.',
       '',
       `Patient: ${name}`,
-      `Age/Gender: ${age}`,
-      `Phone: ${phone}`,
-      `Preference: ${slot}`,
-      `Concern: ${concern}`,
+      `Age: ${ageNum} yrs`,
+      `Gender: ${gender}`,
+      `Mobile: ${cleanedPhone}`,
+      `Consultation Fee: ${feeLine}`,
+      `Preferred Date: ${formattedDate}`,
+      `Preferred Session: ${slotText}`,
+      `Primary Concern: ${concern}`,
       notes ? `Note: ${notes}` : '',
     ].filter(Boolean);
 

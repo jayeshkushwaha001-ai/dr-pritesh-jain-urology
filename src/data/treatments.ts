@@ -76,19 +76,19 @@ export const treatments: TreatmentPage[] = [
       'Patients visiting Preksha Hospital are shown their scans in plain language — including whether laser, pneumatic, keyhole surgery, or watchful waiting makes the most medical sense.',
     faqs: [
       {
-        question: 'Kya har kidney stone me surgery zaroori hoti hai?',
+        question: 'क्या हर किडनी स्टोन (गुर्दे की पथरी) में सर्जरी ज़रूरी होती है?',
         answer:
-          'Nahi. Chhote stones (aam taur par 5 mm se kam) agar infection ya kidney swelling na kar rahe hon, toh paani aur medications ke saath apne aap nikal sakte hain. Scan dekhkar hi sahi decision liya jata hai.',
+          'नहीं। छोटे स्टोन (आमतौर पर 5 मिमी से कम) यदि संक्रमण या किडनी में सूजन न पैदा कर रहे हों, तो पर्याप्त पानी और दवाइयों से अपने आप निकल सकते हैं। स्कैन देखकर ही सही निर्णय लिया जाता है।',
       },
       {
-        question: 'URSL aur PCNL surgery me kya farq hai?',
+        question: 'URSL और PCNL सर्जरी में क्या फ़र्क़ है?',
         answer:
-          'URSL natural urine passage (ureter) ke through bina cut ke ki jaati hai, aam taur par ureteric stones ke liye. PCNL bade kidney stones ke liye hoti hai jisme peeth ya side me ek chhote keyhole se stone nikala jata hai.',
+          'URSL प्राकृतिक पेशाब के रास्ते (यूरेटर) से बिना चीरे के की जाती है, आमतौर पर यूरेटर के स्टोन के लिए। PCNL बड़े किडनी स्टोन के लिए होती है जिसमें पीठ या बग़ल में एक छोटे कीहोल (सूराख) से स्टोन निकाला जाता है।',
       },
       {
-        question: 'DJ stent nikalwane me kitna dard hota hai?',
+        question: 'DJ स्टेंट निकलवाने में कितना दर्द होता है?',
         answer:
-          'Local anaesthetic gel lagane ke baad DJ stent removal OPD me sirf kuch minutes ka procedure hota hai. Halka discomfort ho sakta hai, par severe pain nahi hota aur aap ussi din ghar ja sakte hain.',
+          'लोकल एनेस्थेटिक जेल लगाने के बाद DJ स्टेंट रिमूवल OPD में केवल कुछ मिनट की प्रक्रिया होती है। हल्की असुविधा हो सकती है, लेकिन तेज़ दर्द नहीं होता और आप उसी दिन घर जा सकते हैं।',
       },
     ],
   },
@@ -144,19 +144,19 @@ export const treatments: TreatmentPage[] = [
       'Many prostate patients manage comfortably with medicines for years. Surgery is advised only when obstruction, recurring retention, bladder stones, or kidney strain make it clearly safer.',
     faqs: [
       {
-        question: 'Raat me baar-baar peshab aane ka kya matlab sirf prostate badhna hota hai?',
+        question: 'रात में बार-बार पेशाब आने का मतलब क्या सिर्फ़ प्रोस्टेट बढ़ना होता है?',
         answer:
-          'Zaroori nahi. BPH ke alawa uncontrolled diabetes, evening caffeine/water intake, bladder overactivity, ya sleep-related causes bhi nocturia kar sakte hain. Proper evaluation se exact cause clear hota hai.',
+          'ज़रूरी नहीं। BPH के अलावा अनियंत्रित शुगर (डायबिटीज़), शाम को ज़्यादा पानी या कैफ़ीन लेना, ब्लैडर की ओवरएक्टिविटी या नींद से जुड़े कारण भी हो सकते हैं। सही जाँच से असली कारण स्पष्ट होता है।',
       },
       {
-        question: 'TURP surgery kab suggest ki jaati hai?',
+        question: 'TURP (प्रोस्टेट) सर्जरी कब सुझाई जाती है?',
         answer:
-          'Jab medicines se flow improve na ho, baar-baar urine ruk jaye (retention), recurrent infection ho, bladder stones ban jayein, ya kidneys pe pressure aa raha ho.',
+          'जब दवाइयों से पेशाब का बहाव बेहतर न हो, बार-बार पेशाब रुक जाए (रिटेंशन), बार-बार संक्रमण हो, ब्लैडर में स्टोन बन जाएँ या किडनी पर दबाव पड़ रहा हो।',
       },
       {
-        question: 'Kya high PSA report ka matlab hamesha cancer hota hai?',
+        question: 'क्या बढ़ी हुई PSA रिपोर्ट का मतलब हमेशा कैंसर होता है?',
         answer:
-          'Nahi. Prostate infection (prostatitis), recent catheterisation, ya benign enlargement (BPH) se bhi PSA badh sakta hai. Report ko clinical exam aur zaroorat padne par MRI ke saath interpret kiya jata hai.',
+          'नहीं। प्रोस्टेट संक्रमण (प्रोस्टेटाइटिस), हाल ही में कैथेटर लगने या सामान्य वृद्धि (BPH) से भी PSA बढ़ सकता है। रिपोर्ट को क्लिनिकल जाँच और ज़रूरत पड़ने पर MRI के साथ परखा जाता है।',
       },
     ],
   },
@@ -167,7 +167,7 @@ export const treatments: TreatmentPage[] = [
     title: 'Urethral Stricture & Reconstructive Urology',
     seoTitle: 'Urethral Stricture & Urethroplasty in Jodhpur | Dr. Pritesh Jain',
     seoDescription:
-      'Specialized urethral stricture diagnosis (RGU/MCU), BMG urethroplasty, VIU, pyeloplasty & reconstructive urology care in Jodhpur by Dr. Pritesh Jain.',
+      'Specialised urethral stricture diagnosis (RGU/MCU), BMG urethroplasty, VIU, pyeloplasty & reconstructive urology care in Jodhpur by Dr. Pritesh Jain.',
     tags: 'Stricture · BMG Urethroplasty · Pyeloplasty',
     symptomTeaser: 'Repeated catheterisations or temporary relief after urethral dilation?',
     lead: 'Long-term relief in urethral stricture and urinary tract narrowing relies on precise road-mapping before choosing the first surgery.',
@@ -212,14 +212,14 @@ export const treatments: TreatmentPage[] = [
       'Every extra unnecessary dilation can lengthen scar tissue. Early accurate imaging preserves better long-term surgical outcomes.',
     faqs: [
       {
-        question: 'Kya baar-baar dilation se urethral stricture permanently theek ho sakta hai?',
+        question: 'क्या बार-बार डाइलेशन से यूरेथ्रल स्ट्रक्चर हमेशा के लिए ठीक हो सकता है?',
         answer:
-          'Aam taur par nahi. Dilation aksar sirf temporary relief deta hai aur baar-baar karne se scar tissue aur gehra ho sakta hai. Selected short strictures me VIU, aur recurrent ya lambe strictures me urethroplasty better long-term result deti hai.',
+          'आमतौर पर नहीं। डाइलेशन अक्सर केवल अस्थायी राहत देता है और बार-बार करने से स्कार टिश्यू और गहरा हो सकता है। चुनिंदा छोटे स्ट्रक्चर में VIU, और बार-बार होने वाले या लंबे स्ट्रक्चर में यूरेथ्रोप्लास्टी बेहतर स्थायी परिणाम देती है।',
       },
       {
-        question: 'BMG urethroplasty me munh ke andar ka tissue kyun use hota hai?',
+        question: 'BMG यूरेथ्रोप्लास्टी में मुँह के अंदर का टिश्यू क्यों इस्तेमाल होता है?',
         answer:
-          'Buccal mucosa (gaal ke andar ki smooth lining) moisture-resistant aur sturdy hoti hai, jo urinary passage ke saath achhe se heal karti hai. Munh ka area kuch din me normal heal ho jata hai.',
+          'बकल म्यूकोसा (गाल के अंदर की मुलायम परत) नमी सहन करने वाली और मज़बूत होती है, जो पेशाब के रास्ते में अच्छी तरह जुड़कर ठीक हो जाती है। मुँह के अंदर का हिस्सा कुछ दिनों में सामान्य रूप से भर जाता है।',
       },
     ],
   },
@@ -230,28 +230,28 @@ export const treatments: TreatmentPage[] = [
     title: 'Laparoscopic Urology & Uro-Oncology',
     seoTitle: 'Laparoscopic Urologist & Uro-Oncology in Jodhpur | Dr. Pritesh Jain',
     seoDescription:
-      'Minimally invasive laparoscopic urology & diagnostic evaluation for kidney, bladder, prostate & testicular tumors in Jodhpur by Dr. Pritesh Jain (MCh, Ex-AIIMS SR).',
-    tags: 'TURBT · Kidney/Bladder Tumors · Laparoscopy',
+      'Minimally invasive laparoscopic urology & diagnostic evaluation for kidney, bladder, prostate & testicular tumours in Jodhpur by Dr. Pritesh Jain (MCh, Ex-AIIMS SR).',
+    tags: 'TURBT · Kidney/Bladder Tumours · Laparoscopy',
     symptomTeaser: 'Painless blood in urine, incidental kidney mass on scan, or ureteric obstruction?',
-    lead: 'Structured, evidence-led evaluation for kidney, bladder, prostate, and testicular conditions — prioritizing timely diagnosis and minimally invasive pathways.',
+    lead: 'Structured, evidence-led evaluation for kidney, bladder, prostate, and testicular conditions — prioritising timely diagnosis and minimally invasive pathways.',
     overview: [
-      'Painless blood in the urine (hematuria) or an unexpected kidney mass on routine ultrasound deserves prompt, calm specialist review rather than panic or delay.',
+      'Painless blood in the urine (haematuria) or an unexpected kidney mass on routine ultrasound deserves prompt, calm specialist review rather than panic or delay.',
       'Drawing on extensive OPD and operative exposure at IPGMER Kolkata and AIIMS Jodhpur — including laparoscopic procedures and participation in AIIMS–Vattikuti robotic surgery academic forums — Dr. Pritesh Jain provides thorough staging, clear counselling, and tailored surgical or multidisciplinary oncology pathways.',
     ],
     whenToConsult: [
       'Visible or microscopic blood in urine without pain',
       'Ultrasound/CT showing a kidney cyst, solid mass, or bladder growth',
       'Testicular lump, painless swelling, or persistent heaviness',
-      'Follow-up surveillance after previous bladder tumor resection (TURBT)',
+      'Follow-up surveillance after previous bladder tumour resection (TURBT)',
       'Need for a second opinion on renal, bladder, or prostate pathology',
     ],
     procedures: [
       {
         name: 'Diagnostic Cystoscopy & Bladder Biopsy',
-        detail: 'Direct visual evaluation of the bladder lining for hematuria workup and early lesion detection.',
+        detail: 'Direct visual evaluation of the bladder lining for haematuria workup and early lesion detection.',
       },
       {
-        name: 'TURBT (Transurethral Resection of Bladder Tumor)',
+        name: 'TURBT (Transurethral Resection of Bladder Tumour)',
         detail: 'Endoscopic removal and histological staging of bladder growths.',
       },
       {
@@ -260,7 +260,7 @@ export const treatments: TreatmentPage[] = [
       },
       {
         name: 'Renal, Testicular & Adrenal Mass Evaluation',
-        detail: 'Protocol-driven imaging, tumor markers, orchidectomy guidance, and staged oncology coordination.',
+        detail: 'Protocol-driven imaging, tumour markers, orchidectomy guidance, and staged oncology coordination.',
       },
       {
         name: 'Robotic Surgery Consultation & Referral Guidance',
@@ -271,14 +271,14 @@ export const treatments: TreatmentPage[] = [
       'Complex cancer surgeries requiring multidisciplinary tumour boards or robotic platforms are discussed transparently with patients and families — zero guesswork, complete clarity.',
     faqs: [
       {
-        question: 'Bina dard ke urine me blood aana kitna serious ho sakta hai?',
+        question: 'बिना दर्द के पेशाब में खून आना कितना गंभीर हो सकता है?',
         answer:
-          'Painless hematuria ko kabhi ignore nahi karna chahiye. Kai baar infection ya stone hota hai, par early bladder ya kidney tumors ka bhi ye pehla signal ho sakta hai — timely ultrasound aur cystoscopy zaroori hoti hai.',
+          'दर्द-रहित हेमेचुरिया (पेशाब में खून) को कभी नज़रअंदाज़ नहीं करना चाहिए। कई बार इसका कारण संक्रमण या स्टोन होता है, लेकिन शुरुआती ब्लैडर या किडनी ट्यूमर का भी यह पहला संकेत हो सकता है — समय पर अल्ट्रासाउंड और सिस्टोस्कोपी ज़रूरी है।',
       },
       {
-        question: 'Kya robotic surgery har urology patient ke liye zaroori hai?',
+        question: 'क्या रोबोटिक सर्जरी हर यूरोलॉजी मरीज़ के लिए ज़रूरी है?',
         answer:
-          'Nahi. Kai procedures endoscopically ya laparoscopically utne hi safe aur effective hote hain. Robot-assisted surgery kuch select complex cases (jaise nerve-sparing radical prostatectomy ya select partial nephrectomy) me extra benefit deti hai.',
+          'नहीं। कई प्रक्रियाएँ दूरबीन (एंडोस्कोपिक) या लैप्रोस्कोपिक तरीके से भी उतनी ही सुरक्षित और प्रभावी होती हैं। रोबोट-असिस्टेड सर्जरी केवल चुनिंदा जटिल मामलों में अतिरिक्त लाभ देती है।',
       },
     ],
   },
@@ -307,7 +307,7 @@ export const treatments: TreatmentPage[] = [
     procedures: [
       {
         name: 'Male Infertility Evaluation & Coordinated Care',
-        detail: 'Semen analysis interpretation, hormonal profiling, and ultrasound review alongside IVF/gynecology specialists.',
+        detail: 'Semen analysis interpretation, hormonal profiling, and ultrasound review alongside IVF/gynaecology specialists.',
       },
       {
         name: 'Varicocelectomy',
@@ -330,14 +330,14 @@ export const treatments: TreatmentPage[] = [
       'Complete patient privacy is maintained throughout OPD visits, records, and follow-up teleconsultations.',
     faqs: [
       {
-        question: 'Kya varicocele me har baar operation zaroori hota hai?',
+        question: 'क्या वैरिकोसील (Varicocele) में हर बार ऑपरेशन ज़रूरी होता है?',
         answer:
-          'Nahi. Agar varicocele chhota hai, dard nahi hai aur semen report normal hai toh observation kaafi hai. Operation tab advise hota hai jab persistent pain ho ya fertility parameters affect ho rahe hon.',
+          'नहीं। यदि वैरिकोसील छोटा है, दर्द नहीं है और सीमेन रिपोर्ट सामान्य है तो केवल निगरानी पर्याप्त होती है। ऑपरेशन की सलाह तब दी जाती है जब लगातार दर्द हो या फ़र्टिलिटी रिपोर्ट प्रभावित हो रही हो।',
       },
       {
-        question: 'Couple fertility assessment ek hi jagah possible hai kya?',
+        question: 'क्या दंपती (कपल) की फ़र्टिलिटी जाँच एक ही जगह संभव है?',
         answer:
-          'Haan. Dr. Pritesh Jain (Urology) aur Dr. Preksha Jain (ObGy & IVF) Preksha Hospital campus me saath available hain, jisse dono partners ka evaluation smoothly coordinate hota hai.',
+          'हाँ। डॉ. प्रीतेश जैन (यूरोलॉजी) और डॉ. प्रेक्षा जैन (ऑब्स्टेट्रिक्स, गाइनेकोलॉजी एवं IVF) प्रेक्षा हॉस्पिटल परिसर में एक साथ उपलब्ध हैं, जिससे दोनों पार्टनर की जाँच आसानी से समन्वित हो जाती है।',
       },
     ],
   },
@@ -348,19 +348,19 @@ export const treatments: TreatmentPage[] = [
     title: 'Female Urology, Recurrent UTI & Diagnostics',
     seoTitle: 'Female Urology & UTI Specialist in Jodhpur | Dr. Pritesh Jain',
     seoDescription:
-      'Compassionate female urology care in Jodhpur: recurrent UTIs, urinary leakage, urogenital fistula, cystoscopy, pediatric concerns & transplant follow-up.',
-    tags: 'UTI · Leakage · Fistula · Cystoscopy · Pediatric',
+      'Compassionate female urology care in Jodhpur: recurrent UTIs, urinary leakage, urogenital fistula, cystoscopy, paediatric concerns & transplant follow-up.',
+    tags: 'UTI · Leakage · Fistula · Cystoscopy · Paediatric',
     symptomTeaser: 'Recurring urine infections, leakage while coughing/laughing, or post-surgical urinary doubts?',
-    lead: 'Discreet, judgement-free urological evaluation for women, children, and complex diagnostic needs — backed by published research in obs-gyne urologic care.',
+    lead: 'Discreet, judgement-free urological evaluation for women, children, and complex diagnostic needs — backed by published research in obs-gynae urologic care.',
     overview: [
       'Women frequently live with recurring UTIs, urge symptoms, or stress urinary leakage for years thinking they are minor or unavoidable. Accurate evaluation identifies simple reversible causes early.',
-      'Dr. Pritesh Jain has published multiple peer-reviewed papers on urological complications following obstetric and gynecological surgery, uretero-vaginal fistula, and rare congenital anomalies — offering seasoned judgement for both routine and complex cases.',
+      'Dr. Pritesh Jain has published multiple peer-reviewed papers on urological complications following obstetric and gynaecological surgery, uretero-vaginal fistula, and rare congenital anomalies — offering seasoned judgement for both routine and complex cases.',
     ],
     whenToConsult: [
       'Two or more urinary tract infections within six months',
       'Urine leakage on coughing, sneezing, or sudden urge (incontinence)',
-      'Continuous watery leakage following pelvic or gynecological surgery',
-      'Pediatric daytime/nighttime wetting or recurrent childhood UTIs',
+      'Continuous watery leakage following pelvic or gynaecological surgery',
+      'Paediatric daytime/nighttime wetting or recurrent childhood UTIs',
       'Outpatient urinary evaluation, follow-up after renal transplant, or second opinions',
     ],
     procedures: [
@@ -374,14 +374,14 @@ export const treatments: TreatmentPage[] = [
       },
       {
         name: 'Urogenital & Vesico-Vaginal Fistula (VVF) Care',
-        detail: 'Specialized assessment and surgical management for complex post-obstetric or post-surgical fistulae.',
+        detail: 'Specialised assessment and surgical management for complex post-obstetric or post-surgical fistulae.',
       },
       {
         name: 'Diagnostic Cystoscopy & Percutaneous Nephrostomy',
         detail: 'High-precision diagnostic visualisation and urgent drainage care when kidneys are obstructed.',
       },
       {
-        name: 'Pediatric Urology Consultations',
+        name: 'Paediatric Urology Consultations',
         detail: 'Careful evaluation of congenital urinary tract anomalies, PUV history, hydronephrosis, and UTIs.',
       },
       {
@@ -390,17 +390,17 @@ export const treatments: TreatmentPage[] = [
       },
     ],
     approachNote:
-      'For women preferring combined gynecological evaluation, coordinated consultation with Dr. Preksha Jain (MS ObGy) is available right on the same premises.',
+      'For women preferring combined gynaecological evaluation, coordinated consultation with Dr. Preksha Jain (MS ObGy) is available right on the same premises.',
     faqs: [
       {
-        question: 'Kya baar-baar urine infection sirf paani kam peene se hota hai?',
+        question: 'क्या बार-बार यूरिन इन्फ़ेक्शन सिर्फ़ पानी कम पीने से होता है?',
         answer:
-          'Dehydration ek common factor hai, par hidden stones, incomplete bladder emptying, diabetes, ya vaginal flora changes bhi recurrent UTI kar sakte hain. Self-medication se resistance badhti hai — urine culture ke saath check karwana best hai.',
+          'डिहाइड्रेशन एक आम कारण है, लेकिन छिपे हुए स्टोन, ब्लैडर का पूरी तरह खाली न होना, डायबिटीज़ या हार्मोनल बदलाव भी बार-बार UTI कर सकते हैं। बिना जाँच के दवा लेने से रेज़िस्टेंस बढ़ता है — यूरिन कल्चर करवाना सबसे सुरक्षित है।',
       },
       {
-        question: 'Cystoscopy test kitna lamba hota hai aur admission zaroori hai kya?',
+        question: 'सिस्टोस्कोपी (Cystoscopy) जाँच कितनी देर की होती है और क्या भर्ती होना ज़रूरी है?',
         answer:
-          'Diagnostic cystoscopy aam taur par day-care OPD procedure hai jo local anaesthetic gel ke saath sirf kuch minutes me complete ho jata hai.',
+          'डायग्नोस्टिक सिस्टोस्कोपी आमतौर पर डे-केयर OPD प्रक्रिया है, जो लोकल एनेस्थेटिक जेल के साथ केवल कुछ मिनटों में पूरी हो जाती है।',
       },
     ],
   },

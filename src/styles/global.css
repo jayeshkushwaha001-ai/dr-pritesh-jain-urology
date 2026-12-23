@@ -1,170 +1,173 @@
 @import "tailwindcss";
 
 @theme {
-    /* Warm Surgical Editorial Palette */
-    --color-linen: #F6F4EF;
-    --color-stone: #ECE8DF;
-    --color-stone-deep: #E2DDD1;
-    --color-ink: #181A18;
-    --color-ink-soft: #262925;
-    --color-pine: #1F3B34;
-    --color-pine-hover: #172E28;
-    --color-brass: #B07D4F;
-    --color-brass-light: #CFA06E;
-    --color-slate-muted: #5C5B55;
-    --color-slate-dark: #A8A69E;
-    --color-sage: #E8F0EC;
-    --color-surface: #FFFFFF;
-    /* Editorial 3-Font Pairing + Devanagari Support */
-    --font-display: "Newsreader", "Noto Serif Devanagari", Georgia, serif;
-    --font-sans: "Instrument Sans", "Noto Sans Devanagari", system-ui, sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Warm Surgical Editorial Palette — High-Contrast Tuned */
+  --color-linen: #F6F4EF;
+  --color-stone: #ECE8DF;
+  --color-stone-deep: #E2DDD1;
+  --color-ink: #181A18;
+  --color-ink-soft: #262925;
+  --color-pine: #1F3B34;
+  --color-pine-hover: #172E28;
+  --color-brass: #8C5C32;        /* Darkened for AA contrast on light linen */
+  --color-brass-light: #DFB07C;  /* Crisp contrast on dark ink footer */
+  --color-slate-muted: #46453F;  /* Darkened from #5C5B55 for elderly readability */
+  --color-slate-dark: #C8C5BC;   /* Brightened from #A8A69E on dark ink */
+  --color-sage: #E8F0EC;
+  --color-surface: #FFFFFF;
 
-    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Editorial 3-Font Pairing + Devanagari Support */
+  --font-display: "Newsreader", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Instrument Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-    --rule-light: rgba(24, 26, 24, 0.12);
-    --rule-strong: rgba(24, 26, 24, 0.24);
-    --rule-dark: rgba(246, 244, 239, 0.14);
+  --rule-light: rgba(24, 26, 24, 0.14);
+  --rule-strong: rgba(24, 26, 24, 0.28);
+  --rule-dark: rgba(246, 244, 239, 0.16);
 }
 
-/* Sticky nav & sidebar break na hon isliye overflow-x: clip */
+html {
+  scroll-padding-top: 84px; /* Opaque 70px header anchor links ko na dhake */
+}
+
 html,
 body {
-    overflow-x: clip;
-    background-color: var(--color-linen);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  background-color: var(--color-linen);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-    font-size: 16.5px;
-    line-height: 1.65;
+  font-size: 17px;
+  line-height: 1.68;
 }
 
 ::selection {
-    background-color: var(--color-pine);
-    color: var(--color-linen);
+  background-color: var(--color-pine);
+  color: var(--color-linen);
 }
 
 /* Hairlines */
 .rule-t {
-    border-top: 1px solid var(--rule-light);
+  border-top: 1px solid var(--rule-light);
 }
 
 .rule-b {
-    border-bottom: 1px solid var(--rule-light);
+  border-bottom: 1px solid var(--rule-light);
 }
 
 .rule-dark-t {
-    border-top: 1px solid var(--rule-dark);
+  border-top: 1px solid var(--rule-dark);
 }
 
 .rule-dark-b {
-    border-bottom: 1px solid var(--rule-dark);
+  border-bottom: 1px solid var(--rule-dark);
 }
 
-/* Mono index kicker */
+/* Mono index kicker — enlarged & tightened for readability */
 .kicker {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    line-height: 1.4;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.45;
 }
 
 /* Display headline sizing */
 .display-xl {
-    font-family: var(--font-display);
-    font-size: clamp(2.45rem, 5.2vw, 4.5rem);
-    line-height: 1.06;
-    letter-spacing: -0.025em;
-    font-weight: 400;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 4.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 400;
 }
 
 .display-lg {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 3.8vw, 3.15rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    font-weight: 400;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 3.05rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 400;
 }
 
 .display-md {
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.4vw, 2.05rem);
-    line-height: 1.18;
-    letter-spacing: -0.015em;
-    font-weight: 400;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 400;
 }
 
 /* Agency hairline link underline */
 .editorial-link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding-bottom: 2px;
-    border-bottom: 1px solid currentColor;
-    transition: opacity 0.25s var(--ease-editorial), gap 0.25s var(--ease-editorial);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.25s var(--ease-editorial), gap 0.25s var(--ease-editorial);
 }
 
 .editorial-link:hover {
-    opacity: 0.72;
-    gap: 0.75rem;
+  opacity: 0.78;
+  gap: 0.7rem;
 }
 
-/* Scroll reveal (subtle, restrained motion) */
+/* Scroll reveal */
 .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.75s var(--ease-editorial), transform 0.75s var(--ease-editorial);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s var(--ease-editorial), transform 0.75s var(--ease-editorial);
 }
 
 .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
 
-    html,
-    body {
-        scroll-behavior: auto;
-    }
-
-    .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Grayscale editorial map styling */
 .map-editorial {
-    filter: grayscale(100%) contrast(0.94) brightness(1.03);
-    transition: filter 0.4s var(--ease-editorial);
+  filter: grayscale(100%) contrast(0.95) brightness(1.03);
+  transition: filter 0.4s var(--ease-editorial);
 }
 
 .map-editorial:hover {
-    filter: grayscale(40%) contrast(1) brightness(1);
+  filter: grayscale(35%) contrast(1) brightness(1);
 }
 
 /* Active drawer lock */
 body.overlay-open {
-    overflow: hidden;
+  overflow: hidden;
 }
 
-/* Crisp custom scrollbars for overlays */
 .no-scrollbar::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

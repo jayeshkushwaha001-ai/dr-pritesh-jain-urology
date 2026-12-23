@@ -1,0 +1,47 @@
+---
+import { doctor } from '../data/doctor';
+import BrandIcons from './BrandIcons.astro';
+---
+
+<section class="bg-linen py-14 md:py-20 px-5 md:px-10 rule-t">
+  <div class="max-w-[1340px] mx-auto">
+    <div class="bg-surface border border-[rgba(24,26,24,0.12)] shadow-[0_12px_34px_-18px_rgba(24,26,24,0.16)] rounded-[10px] p-7 md:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+      <div class="lg:col-span-8">
+        <p class="kicker text-brass mb-2.5">Patient Resource · Digital PDF</p>
+        <h2 class="display-md text-ink">
+          {doctor.djStentGuide.title}
+        </h2>
+        <p class="font-display text-[1.2rem] text-pine mt-1" lang="hi">
+          {doctor.djStentGuide.titleHi}
+        </p>
+        <p class="mt-4 text-[0.98rem] text-ink/86 max-w-[650px] leading-relaxed">
+          Prepared by Dr. Pritesh Jain’s clinic for patients going home with a Double-J stent — clear guidance on everyday care, expected symptoms, warning signs, and timely removal.
+        </p>
+        <p class="mt-3 font-mono text-[0.8rem] text-slate-muted">
+          {doctor.djStentGuide.deliveryNote}
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 lg:border-l lg:border-[rgba(24,26,24,0.12)] lg:pl-9 flex flex-col items-start gap-4">
+        <div>
+          <p class="kicker text-slate-muted">One-Time Fee</p>
+          <p class="font-display text-[2.4rem] leading-none text-ink mt-1">
+            {doctor.djStentGuide.priceDisplay}
+          </p>
+        </div>
+        <a
+          href={doctor.djStentGuide.whatsappOrderUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-pine hover:bg-pine-hover text-linen font-semibold px-6 py-3.5 rounded-[5px] transition-colors text-[0.95rem]"
+        >
+          <BrandIcons name="whatsapp" class="w-5 h-5" />
+          <span>Order on WhatsApp · {doctor.djStentGuide.priceDisplay} ↗</span>
+        </a>
+        <p class="text-[0.82rem] text-slate-muted">
+          Send your UPI payment screenshot on WhatsApp to receive the PDF.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

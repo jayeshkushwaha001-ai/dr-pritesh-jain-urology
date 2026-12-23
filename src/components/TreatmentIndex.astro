@@ -1,131 +1,150 @@
 ---
 import { treatments } from '../data/treatments';
 
-const treatmentMedia: Record<string, string> = {
-  'kidney-stone-treatment-jodhpur': '/images/treatment-kidney-stone.webp',
-  'prostate-treatment-jodhpur': '/images/treatment-prostate.webp',
-  'urethral-stricture-reconstructive-urology': '/images/treatment-stricture.webp',
-  'laparoscopic-uro-oncology-jodhpur': '/images/treatment-laparoscopy.webp',
-  'andrology-male-infertility': '/images/treatment-andrology.webp',
-  'female-urology-diagnostics': '/images/treatment-female-urology.webp',
+const treatmentMedia: Record<string, { src: string; pos: string; concern: string }> = {
+  'kidney-stone-treatment-jodhpur': {
+    src: '/images/treatment-kidney-stone.webp',
+    pos: 'object-[50%_20%]',
+    concern: 'Kidney Stone / Flank Pain',
+  },
+  'prostate-treatment-jodhpur': {
+    src: '/images/treatment-prostate.webp',
+    pos: 'object-center',
+    concern: 'Prostate / Urinary Flow / Nighttime Urination',
+  },
+  'urethral-stricture-reconstructive-urology': {
+    src: '/images/treatment-stricture.webp',
+    pos: 'object-[45%_20%]',
+    concern: 'Urethral Stricture / Reconstructive Care',
+  },
+  'laparoscopic-uro-oncology-jodhpur': {
+    src: '/images/treatment-laparoscopy.webp',
+    pos: 'object-[50%_22%]',
+    concern: 'Laparoscopic / Uro-Oncology Evaluation',
+  },
+  'andrology-male-infertility': {
+    src: '/images/treatment-andrology.webp',
+    pos: 'object-center',
+    concern: 'Andrology / Male Infertility',
+  },
+  'female-urology-diagnostics': {
+    src: '/images/treatment-female-urology.webp',
+    pos: 'object-center',
+    concern: 'Female Urology / Recurrent UTI',
+  },
 };
 ---
 
-<section id="treatments" class="py-20 md:py-28 px-5 md:px-10 bg-linen rule-t">
+<section id="treatments" class="py-16 md:py-26 px-4 sm:px-5 md:px-10 bg-linen rule-t">
   <div class="max-w-[1340px] mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 pb-8 md:pb-10 reveal">
       <div>
-        <p class="kicker text-brass mb-3">02 / Clinical Focus</p>
-        <h2 class="display-lg max-w-[660px]">
+        <p class="kicker text-brass mb-2.5">02 / Clinical Focus</p>
+        <h2 class="display-lg max-w-[660px] text-ink">
           Comprehensive urology — from <em>non-surgical relief</em> to complex reconstruction.
         </h2>
       </div>
-      <p class="text-slate-muted max-w-[340px] text-[0.95rem]">
-        Select any specialty to preview its care pathway, photo, and dedicated patient guide.
+      <p class="text-slate-muted max-w-[360px] text-[0.96rem] leading-relaxed">
+        <span class="lg:hidden">Tap any specialty to open its full treatment guide.</span>
+        <span class="hidden lg:inline">Hover any specialty to preview its pathway on the right, or click to open its full guide.</span>
       </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      <!-- Left: Clean Interactive Rows -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <!-- Left: Compact Rows on Mobile, Spacious on Desktop -->
       <div class="lg:col-span-7 rule-t">
-        {treatments.map((t, i) => (
-          <div class="treatment-row rule-b group" data-index={i}>
-            <a
-              href={`/${t.slug}/`}
-              data-row-trigger={i}
-              class="flex items-start justify-between gap-4 py-6 md:py-7 transition-colors"
-            >
-              <div class="flex items-start gap-4 md:gap-6">
-                <!-- Mobile Thumbnail -->
-                <div class="lg:hidden relative w-20 h-16 shrink-0 rounded-[6px] overflow-hidden bg-sage">
-                  <div class="absolute inset-0 bg-[linear-gradient(135deg,#1F3B34_0%,#3B6257_100%)] flex items-center justify-center">
-                    <span class="kicker text-[10px] text-linen/90">{t.index}</span>
-                  </div>
-                  <img
-                    src={treatmentMedia[t.slug]}
-                    alt={t.shortTitle}
-                    loading="lazy"
-                    onerror="this.remove()"
-                    class="absolute inset-0 w-full h-full object-cover"
-                  />
-                </div>
-
-                <span class="hidden lg:inline-block kicker text-brass w-6 shrink-0 mt-2">{t.index}</span>
-                <div>
-                  <h3 class="font-display text-[1.4rem] md:text-[1.82rem] leading-[1.18] tracking-[-0.015em] text-ink group-hover:text-pine transition-colors">
-                    {t.shortTitle}
-                  </h3>
-                  <p class="kicker text-[10.5px] text-pine/75 mt-1.5">{t.tags}</p>
-                  <p class="lg:hidden text-[0.9rem] text-ink/75 mt-2 leading-relaxed">
-                    {t.symptomTeaser}
-                  </p>
-                </div>
-              </div>
-              <span
-                class="mt-2 text-ink/40 group-hover:text-pine group-hover:translate-x-1 transition-all shrink-0"
-                aria-hidden="true"
+        {treatments.map((t, i) => {
+          const media = treatmentMedia[t.slug];
+          return (
+            <div class="treatment-row rule-b group" data-index={i}>
+              <a
+                href={`/${t.slug}/`}
+                data-row-trigger={i}
+                class="flex items-center lg:items-start justify-between gap-3.5 py-3.5 sm:py-5 lg:py-6 transition-colors"
               >
-                →
-              </span>
-            </a>
-          </div>
-        ))}
+                <div class="flex items-center lg:items-start gap-3.5 md:gap-6 min-w-0">
+                  <!-- Compact Mobile Thumbnail -->
+                  <div class="lg:hidden relative w-[72px] h-[54px] shrink-0 rounded-[6px] overflow-hidden bg-pine">
+                    <img
+                      src={media.src}
+                      alt={t.shortTitle}
+                      loading="lazy"
+                      class={`w-full h-full object-cover ${media.pos}`}
+                    />
+                  </div>
+
+                  <span class="hidden lg:inline-block kicker text-brass w-7 shrink-0 mt-2">{t.index}</span>
+                  <div class="min-w-0">
+                    <h3 class="font-display text-[1.18rem] sm:text-[1.4rem] md:text-[1.78rem] leading-[1.2] tracking-[-0.015em] text-ink group-hover:text-pine transition-colors">
+                      {t.shortTitle}
+                    </h3>
+                    <p class="font-mono text-[0.74rem] md:text-[0.78rem] font-medium text-pine/90 mt-1 truncate">
+                      {t.tags}
+                    </p>
+                  </div>
+                </div>
+                <span
+                  class="text-ink/55 group-hover:text-pine group-hover:translate-x-1 transition-all shrink-0 text-[1.1rem]"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              </a>
+            </div>
+          );
+        })}
       </div>
 
-      <!-- Right: Elevated White Card Preview with Image (Desktop) -->
-      <div class="hidden lg:block lg:col-span-5 lg:sticky lg:top-28 bg-surface border border-[rgba(24,26,24,0.08)] shadow-[0_12px_36px_-18px_rgba(24,26,24,0.16)] rounded-[8px] overflow-hidden">
-        {treatments.map((t, i) => (
-          <div class:list={['treatment-preview', i !== 0 && 'hidden']} data-preview={i}>
-            <!-- Treatment Visual Frame -->
-            <div class="relative aspect-[16/9] bg-sage overflow-hidden">
-              <div class="absolute inset-0 bg-[linear-gradient(135deg,#1F3B34_0%,#2E5249_55%,#B07D4F_150%)] p-6 flex flex-col justify-between text-linen">
-                <span class="kicker text-[10px] text-brass-light">{t.index} · {t.shortTitle}</span>
-                <p class="font-display italic text-[1.35rem] leading-snug text-linen/95 max-w-[300px]">
-                  {t.tags}
-                </p>
-              </div>
-              <img
-                src={treatmentMedia[t.slug]}
-                alt={t.title}
-                loading="lazy"
-                onerror="this.remove()"
-                class="absolute inset-0 w-full h-full object-cover"
-              />
-            </div>
-
-            <div class="p-7 xl:p-8">
-              <h3 class="display-md">{t.title}</h3>
-              <p class="mt-3 text-ink/78 text-[0.94rem] leading-relaxed">{t.lead}</p>
-
-              <div class="mt-5 pt-4 rule-t">
-                <p class="kicker text-slate-muted mb-2.5">Common Warning Signs</p>
-                <ul class="space-y-2 text-[0.89rem] text-ink/85">
-                  {t.whenToConsult.slice(0, 3).map((item) => (
-                    <li class="flex items-start gap-2.5">
-                      <span class="text-pine font-semibold mt-[1px]">•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+      <!-- Right: Elevated White Card Preview (Desktop) -->
+      <div class="hidden lg:block lg:col-span-5 lg:sticky lg:top-24 bg-surface border border-[rgba(24,26,24,0.1)] shadow-[0_12px_36px_-18px_rgba(24,26,24,0.16)] rounded-[8px] overflow-hidden">
+        {treatments.map((t, i) => {
+          const media = treatmentMedia[t.slug];
+          return (
+            <div class:list={['treatment-preview', i !== 0 && 'hidden']} data-preview={i}>
+              <div class="relative aspect-[16/9] bg-pine overflow-hidden">
+                <img
+                  src={media.src}
+                  alt={t.title}
+                  loading="lazy"
+                  class={`w-full h-full object-cover ${media.pos}`}
+                />
               </div>
 
-              <div class="mt-7 pt-4 rule-t flex items-center justify-between gap-4">
-                <a href={`/${t.slug}/`} class="editorial-link text-[0.92rem] font-medium text-pine">
-                  <span>Read full guide</span>
-                  <span>→</span>
-                </a>
-                <button
-                  type="button"
-                  data-open-booking
-                  data-mode="clinic"
-                  class="cursor-pointer bg-sage hover:bg-pine hover:text-linen text-pine kicker text-[10.5px] px-3.5 py-2 rounded-[4px] transition-colors"
-                >
-                  Book OPD
-                </button>
+              <div class="p-7 xl:p-8">
+                <h3 class="display-md text-ink">{t.title}</h3>
+                <p class="mt-3 text-ink/86 text-[0.96rem] leading-relaxed">{t.lead}</p>
+
+                <div class="mt-5 pt-4 rule-t">
+                  <p class="kicker text-slate-muted mb-2.5">Common Warning Signs</p>
+                  <ul class="space-y-2 text-[0.92rem] text-ink/88">
+                    {t.whenToConsult.slice(0, 3).map((item) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="text-pine font-bold mt-[1px]" aria-hidden="true">•</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="mt-7 pt-4 rule-t flex items-center justify-between gap-4">
+                  <a href={`/${t.slug}/`} class="editorial-link text-[0.95rem] font-semibold text-pine">
+                    <span>Read full guide</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <button
+                    type="button"
+                    data-open-booking
+                    data-mode="clinic"
+                    data-concern={media.concern}
+                    class="cursor-pointer bg-sage hover:bg-pine hover:text-linen text-pine font-mono text-[0.78rem] font-semibold uppercase tracking-[0.06em] px-4 py-2.5 rounded-[4px] transition-colors"
+                  >
+                    Book OPD
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   </div>

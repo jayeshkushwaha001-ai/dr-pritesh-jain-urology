@@ -3,7 +3,7 @@ export const doctor = {
   nameHi: 'डॉ. प्रीतेश जैन',
   role: 'Consultant Urologist & Endourologist',
   credentialsLine: 'MBBS · MS (Surgery) · MCh (Urology) · DNB (GU Surgery)',
-  honorsLine: 'All India Gold Medalist', // Exact citation/year Dr. Jain se confirm karna
+  honorsLine: 'All India Gold Medallist',
   rmcNumber: 'RMC 28060',
   practiceName: 'Dr. Pritesh Jain Urology Clinic',
   hospitalName: 'Preksha Hospital and IVF Centre',
@@ -11,25 +11,44 @@ export const doctor = {
     doctor: 'Dr. Preksha Jain',
     rmc: 'RMC 32402',
     credentials: 'MS (ObGy), Ex-AP Umaid Hospital, Fellow in Infertility & Endoscopy',
-    note: 'PCOS Wellness & IVF Centre — located on the same campus',
+    note: 'PCOS Wellness & IVF Centre',
   },
 
-  // Google listing ke exact details (PIN: 342003 as instructed)
+  fees: {
+    clinic: 500,
+    clinicDisplay: '₹500',
+    video: 700,
+    videoDisplay: '₹700',
+  },
+
+  djStentGuide: {
+    title: 'DJ Stent Care Guide',
+    titleHi: 'डीजे स्टेंट देखभाल गाइड (PDF)',
+    price: 199,
+    priceDisplay: '₹199',
+    deliveryNote: 'Delivered manually on WhatsApp after checking your UPI payment screenshot.',
+    whatsappOrderUrl:
+      'https://wa.me/918824264532?text=' +
+      encodeURIComponent(
+        'Hello Dr. Pritesh Jain Clinic, I would like to purchase the DJ Stent Care Guide PDF (₹199). Please share the UPI payment details so I can send the screenshot.'
+      ),
+  },
+
   address: {
     line1: 'Basement, Room No. 2, Plot No. 4, Pal Rd',
-    landmark: 'Near Reliance Fresh & Preksha Hospital, Shanker Nagar, Milkman Colony',
+    landmark: 'Near Reliance Fresh & Preksha Hospital, Shankar Nagar, Milkman Colony',
     city: 'Jodhpur',
     state: 'Rajasthan',
     pincode: '342003',
     plusCode: '7X5P+HM Jodhpur, Rajasthan',
-    full: 'Basement, Room No. 2, Plot No. 4, Pal Rd, near Reliance Fresh, Near Preksha Hospital, Shanker Nagar, Milkman Colony, Jodhpur, Rajasthan 342003',
+    full: 'Basement, Room No. 2, Plot No. 4, Pal Rd, near Reliance Fresh, Near Preksha Hospital, Shankar Nagar, Milkman Colony, Jodhpur, Rajasthan 342003',
     mapsQueryUrl:
       'https://www.google.com/maps/search/?api=1&query=Dr.+Pritesh+Jain+Urologist+Preksha+Hospital+Pal+Road+Jodhpur+342003',
     mapsEmbedUrl:
-      'https://maps.google.com/maps?q=Preksha%20Hospital%20Plot%20No%204%20Pal%20Road%20Shanker%20Nagar%20Jodhpur%20342003&t=&z=16&ie=UTF8&iwloc=&output=embed',
+      'https://maps.google.com/maps?q=Preksha%20Hospital%20Plot%20No%204%20Pal%20Road%20Shankar%20Nagar%20Jodhpur%20342003&t=&z=16&ie=UTF8&iwloc=&output=embed',
     geo: {
-      lat: 26.265, // Live launch pe GBP pin se exact coordinates verify kar lena
-      lng: 72.990,
+      lat: 26.265,
+      lng: 72.99,
     },
   },
 
@@ -37,24 +56,33 @@ export const doctor = {
     phoneDisplay: '088242 64532',
     phoneHref: 'tel:+918824264532',
     whatsappNumber: '918824264532',
-    email: '', // Confirm karne ke baad daalna
+    whatsappBookingUrl:
+      'https://wa.me/918824264532?text=Hello%20Dr.%20Pritesh%20Jain%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment.',
+    email: '',
   },
 
   hours: {
-    summary: 'Mon–Sat · 9:00 AM – 3:00 PM & 5:00 PM – 7:30 PM · Sun: 9:00 AM – 3:00 PM',
-    morning: '9:00 AM – 3:00 PM',
-    evening: '5:00 PM – 7:30 PM',
-    closed: 'Sunday: 9:00 AM – 3:00 PM (Morning OPD only)',
+    summary: 'Mon–Sat: 9:00 AM – 3:00 PM & 5:00 PM – 7:30 PM · Sun: 9:00 AM – 3:00 PM',
+    morning: 'Mon–Sat: 9:00 AM – 3:00 PM',
+    evening: 'Mon–Sat: 5:00 PM – 7:30 PM',
+    closed: 'Sun: 9:00 AM – 3:00 PM (Morning only)',
     schemaSpecs: [
-      { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '09:00', closes: '15:00' },
-      { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '17:00', closes: '19:30' },
+      {
+        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '09:00',
+        closes: '15:00',
+      },
+      {
+        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '17:00',
+        closes: '19:30',
+      },
     ],
   },
 
-  // Phase 2 ke liye ready — abhi demo me WhatsApp workflow active
   onlineConsult: {
-    feePlaceholder: 'Fee confirmed on WhatsApp',
-    upiId: '', // Phase 2: e.g. clinic@upi
+    feePlaceholder: '₹700 (Online Video Consultation)',
+    upiId: '',
     preferredWindow: 'Evening teleconsultation slots (by prior appointment)',
   },
 
@@ -63,39 +91,28 @@ export const doctor = {
     youtubeHandle: '@drpriteshjain',
     instagram: 'https://www.instagram.com/uroandgyne/',
     instagramHandle: '@uroandgyne',
-    googleReviewsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Dr.+Pritesh+Jain+Urologist+Jodhpur+reviews',
+    googleReviewsUrl: 'https://share.google/QO6g45tXqlBnDJjOa',
   },
 
-  // Verified image slots (public/images/ me WebP dalte hi auto display hongi)
-images: {
+  images: {
     heroPortrait: '/images/dr-pritesh-jain-urologist-jodhpur.webp',
-    consultScene: '/images/dr-pritesh-jain-urologist-jodhpur.webp', 
-    surgicalDetail: '/images/surgical-editorial.webp',
+    consultScene: '/images/dr-pritesh-jain-urologist-jodhpur.webp',
+    surgicalDetail: '/images/treatment-laparoscopy.webp',
+    otPreksha: '/images/ot-preksha-hospital.webp',
     ogImage: '/images/dr-pritesh-jain-urologist-jodhpur.webp',
   },
 
-  // Strictly verified metrics (no invented claims!)
   metrics: [
     { value: '4.9 / 5', label: '270 Google Reviews' },
     { value: '5.38M+', label: 'YouTube Education Views' },
     { value: '23', label: 'Indexed Research Papers' },
-    { value: '1,000+', label: 'Cystoscopy & Stent Procedures' },
+    { value: '₹500 / ₹700', label: 'Clinic OPD / Video Consult Fee' },
   ],
-
-  /*
-   * TODO — Dr. Pritesh Jain se confirm hone ke baad hi uncomment/update karo:
-   * verifiedTotalsDraft: {
-   *   yearsClinicalExperience: '16+ Years', // 2010 internship se 2026 tak valid
-   *   stoneSurgeriesTotal: '',
-   *   prostateSurgeriesTotal: '',
-   *   urethroplastyTotal: '',
-   * }
-   */
 
   ratings: {
     googleScore: '4.9',
     googleCount: '270',
+    justdialLabel: 'JustDial',
     justdialScore: '4.8',
     justdialCount: '264',
     youtubeSubscribers: '6.83K',
@@ -144,15 +161,12 @@ images: {
       quote:
         'Dr. Pritesh Jain is incredibly kind and attentive. I never felt rushed, and he listened to all my concerns, making me feel completely at ease throughout the treatment.',
     },
-    {
-      author: 'Verified Patient Feedback',
-      tag: 'Patient Experience Summary',
-      rating: 5,
-      date: 'Google · 270 Reviews',
-      quote:
-        'Consistently appreciated across Jodhpur for humble behaviour, clear explanation before procedures, smooth recovery coordination, and supportive nursing staff.',
-    },
   ],
+
+  reviewSummary: {
+    label: 'Patient Feedback Summary · Google (4.9/5, 270 reviews) & JustDial (4.8/5, 264 reviews)',
+    text: 'Consistently appreciated across Jodhpur for humble behaviour, clear explanation before procedures, smooth recovery coordination, and supportive nursing staff.',
+  },
 };
 
 export interface TimelineEntry {
@@ -173,9 +187,9 @@ export const careerTimeline: TimelineEntry[] = [
   },
   {
     period: 'Distinction',
-    title: 'DNB — Genitourinary Surgery & All India Gold Medalist',
+    title: 'DNB — Genitourinary Surgery',
     institution: 'National Board of Examinations',
-    detail: 'Super-specialty board qualification in genitourinary surgery alongside national academic distinction.',
+    detail: 'Super-specialty board qualification in genitourinary surgery with All India Gold Medal academic distinction.',
     type: 'recognition',
   },
   {
@@ -222,35 +236,72 @@ export interface VideoItem {
   category: 'Kidney Stone' | 'Prostate & Urine' | 'Surgery & Stents' | 'Urethra & Men';
   duration: string;
   platform: 'YouTube' | 'YouTube Short' | 'Instagram Reel';
-  url: string; // Full YouTube link / Shorts link / exact Instagram Reel link yahan paste karo
-  isShort?: boolean; // Vertical 9:16 video ke liye true rakho (Shorts URL pe auto-detect bhi hota hai)
+  url: string;
+  isShort?: boolean;
   summary: string;
-  thumb: string; // Khaali '' chhodoge toh YouTube se real thumbnail auto aa jayega
+  thumb: string;
 }
 
 export const videos: VideoItem[] = [
   {
     id: 'laser-vs-pneumatic',
     title: 'Laser vs Pneumatic Lithotripsy: Choosing the Right Kidney Stone Procedure',
-    titleHi: 'Laser vs Pneumatic: गुर्दे की पथरी का सही इलाज',
+    titleHi: 'लेज़र बनाम न्यूमेटिक: गुर्दे की पथरी का सही इलाज',
     category: 'Kidney Stone',
-    duration: '04:12',
+    duration: '00:59',
     platform: 'YouTube Short',
-    url: 'https://www.youtube.com/shorts/KnB1QMZl_Ec', // TODO: exact YouTube video URL paste karo
-    summary: 'How laser energy compares with pneumatic breaking for stone size, location, and patient recovery comfort.',
+    url: 'https://www.youtube.com/shorts/KnB1QMZl_Ec',
+    isShort: true,
+    summary: 'How laser energy compares with pneumatic breaking for hard kidney stones — and why medicines alone cannot dissolve them.',
     thumb: '',
   },
   {
-    id: 'dj-stent-pain',
-    title: 'Does DJ Stent Removal Hurt? What Patients Actually Feel',
-    titleHi: 'डी जे स्टेंट निकालने में कितना दर्द होता है?',
+    id: 'dj-stent-removal',
+    title: 'DJ Stent Removal: Full Procedure & Does It Hurt?',
+    titleHi: 'डीजे स्टेंट हटाने की पूरी प्रक्रिया: दर्द होता है या नहीं?',
     category: 'Surgery & Stents',
-    duration: '02:45',
-    platform: 'Instagram Reel',
-    url: 'https://www.instagram.com/p/DWv_yW3E6Ug/', // TODO: exact Reel URL ya same video ka YouTube Shorts URL paste karo
+    duration: '01:21',
+    platform: 'YouTube Short',
+    url: 'https://www.youtube.com/shorts/FH81fgNurRM',
     isShort: true,
-    summary: 'Clearing fear around DJ stent removal — local anaesthetic gel, duration of the OPD step, and post-removal care.',
-    thumb: '/images/reel-dj-stent.jpg',
+    summary: 'Step-by-step look at gentle OPD DJ stent removal using lignocaine gel and a fine cystoscope — clearing anxiety around pain and duration.',
+    thumb: '',
+  },
+  {
+    id: 'turp-precautions',
+    title: '5 Essential Precautions After TURP (Prostate Surgery)',
+    titleHi: 'TURP के बाद घर पर 5 ज़रूरी सावधानियाँ',
+    category: 'Prostate & Urine',
+    duration: '00:56',
+    platform: 'YouTube Short',
+    url: 'https://www.youtube.com/shorts/WDFyzUR4QOk',
+    isShort: true,
+    summary: 'When mild blood in urine is normal (10–15 days), avoiding straining and constipation, hydration, and resuming sexual activity after 4–6 weeks.',
+    thumb: '',
+  },
+  {
+    id: 'long-term-symptoms-tumor',
+    title: 'Seven Years of Urinary Symptoms — When to Rule Out Serious Causes',
+    titleHi: '7 साल से पेशाब में तकलीफ़: जाँच कब ज़रूरी है?',
+    category: 'Prostate & Urine',
+    duration: '01:01',
+    platform: 'YouTube Short',
+    url: 'https://www.youtube.com/shorts/QevwgTHAdvE',
+    isShort: true,
+    summary: 'Why proper evaluation and cystoscopy before stone surgery matter — so serious bladder tumours are never missed early.',
+    thumb: '',
+  },
+  {
+    id: 'urethral-stricture',
+    title: 'Understanding Urethral Stricture: Laser OIU & Long-Term Relief',
+    titleHi: 'यूरेथ्रल स्ट्रक्चर का लेज़र इलाज',
+    category: 'Urethra & Men',
+    duration: '00:51',
+    platform: 'YouTube Short',
+    url: 'https://www.youtube.com/shorts/tmqlYdYRSSk',
+    isShort: true,
+    summary: 'Endoscopic view of how laser optical internal urethrotomy (OIU) carefully opens a narrowed urinary passage.',
+    thumb: '',
   },
   {
     id: 'night-urination',
@@ -259,42 +310,9 @@ export const videos: VideoItem[] = [
     category: 'Prostate & Urine',
     duration: '03:20',
     platform: 'Instagram Reel',
-    url: 'https://www.instagram.com/p/DeHVYqQzNIH/', // TODO: exact Reel URL paste karo
+    url: 'https://www.instagram.com/p/DeHVYqQzNIH/',
     isShort: true,
     summary: 'Separating prostate enlargement (BPH), bladder sensitivity, diabetes, and evening fluid habits.',
     thumb: '/images/reel-night-urination.jpg',
-  },
-  {
-    id: 'long-term-symptoms-tumor',
-    title: 'Seven Years of Urinary Symptoms — When to Rule Out Serious Causes',
-    titleHi: '7 साल से पेशाब में तकलीफ: जांच कब ज़रूरी है?',
-    category: 'Prostate & Urine',
-    duration: '03:05',
-    platform: 'YouTube Short',
-    url: 'https://www.youtube.com/shorts/QevwgTHAdvE', // TODO: exact Reel URL paste karo
-    isShort: true,
-    summary: 'Why persistent pain, weak flow, or blood in urine should never be ignored for years without specialist evaluation.',
-    thumb: '',
-  },
-  {
-    id: 'urethral-stricture',
-    title: 'Understanding Urethral Stricture: Diagnosis & Long-Term Relief',
-    category: 'Urethra & Men',
-    duration: '0:50',
-    platform: 'YouTube Short',
-    url: 'https://www.youtube.com/shorts/tmqlYdYRSSk', // TODO: exact YouTube video URL paste karo
-    summary: 'Why repeated dilation may only give temporary relief and when RGU/MCU imaging guides permanent urethroplasty.',
-    thumb: '',
-  },
-  {
-    id: 'advanced-laser-stones',
-    title: 'Breaking Complex Stones with Modern Laser Technology',
-    category: 'Kidney Stone',
-    duration: '02:58',
-    platform: 'Instagram Reel',
-    url: '', // TODO: exact YouTube Shorts/video URL paste karo
-    isShort: true,
-    summary: 'A calm walkthrough of minimally invasive endoscopic stone dusting and fragmentation.',
-    thumb: '/images/reel-advanced-laser-stones.jpg',
   },
 ];

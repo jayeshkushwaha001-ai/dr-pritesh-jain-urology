@@ -30,7 +30,7 @@ export const publications: Publication[] = [
     id: 3,
     authors: 'Ghosh B, Jain P, Pal DK',
     title: 'Managing Mid and Lower Ureteral Benign Strictures: The Laparoscopic Way.',
-    journal: 'Journal of Laparoendoscopic & Advanced Surgical Techniques. 2017. DOI: 10.1089/lap.2017.0256',
+    journal: 'Journal of Laparoendoscopic & Advanced Surgical Techniques. 2017. doi: 10.1089/lap.2017.0256',
     year: '2017',
     category: 'Laparoscopy & Stones',
     featured: true,
@@ -39,7 +39,7 @@ export const publications: Publication[] = [
     id: 4,
     authors: 'Jain P, Pal DK',
     title: 'Pelvic epidermoid cyst: A rare cause of lower urinary tract symptoms.',
-    journal: 'BMJ Case Rep. 2018. doi:10.1136/bcr-2017-223258',
+    journal: 'BMJ Case Rep. 2018. doi: 10.1136/bcr-2017-223258',
     year: '2018',
     category: 'Oncology & Rare Cases',
     featured: true,
@@ -48,7 +48,7 @@ export const publications: Publication[] = [
     id: 5,
     authors: 'Gupta S, Jain P, Pal DK',
     title: 'An unusually long electric wire in a urethra and bladder.',
-    journal: 'Int J Adolesc Med Health. 2016-0071',
+    journal: 'Int J Adolesc Med Health. 2016. doi: 2016-0071',
     year: '2016',
     category: 'Oncology & Rare Cases',
   },
@@ -63,7 +63,8 @@ export const publications: Publication[] = [
   {
     id: 7,
     authors: 'Jain P, Pal DK',
-    title: 'Contemporary Management of Urological Complications in Renal Transplant: Analysis from a Single-center with Review of the Literature.',
+    title: 'Contemporary Management of Urological Complications in Renal Transplant: Analysis from a Single-centre with Review of the Literature.',
+    // TODO: Doctor se issue aur page numbers confirm karke yahan complete karo
     journal: 'Indian J Transplant. 2018;12',
     year: '2018',
     category: 'Transplant & Reconstruction',
@@ -80,7 +81,7 @@ export const publications: Publication[] = [
   {
     id: 9,
     authors: 'Choudhury S, Jain P, Pal DK',
-    title: 'Role of Urinary Diversion in Optimization of Patients of Advanced Cervical Cancer with Obstructive Uropathy.',
+    title: 'Role of Urinary Diversion in Optimisation of Patients of Advanced Cervical Cancer with Obstructive Uropathy.',
     journal: 'Sch. J. App. Med. Sci. 2017;5(7C):2679–2684',
     year: '2017',
     category: 'Female & Obs-Gyne',
@@ -146,7 +147,7 @@ export const publications: Publication[] = [
     id: 17,
     authors: 'Sarkar D, Jain P, Pal DK',
     title: 'Bilateral Complete Duplicated Renal System and its Uncommon Presentation in a Young Female.',
-    journal: 'ARC Journal of Urology. 2017;2(4):8–11. doi:10.20431/2456-060X.0204002',
+    journal: 'ARC Journal of Urology. 2017;2(4):8–11. doi: 10.20431/2456-060X.0204002',
     year: '2017',
     category: 'Female & Obs-Gyne',
   },
@@ -169,7 +170,7 @@ export const publications: Publication[] = [
   {
     id: 20,
     authors: 'Gupta S, Jain P, Pal DK',
-    title: 'Scrutinization and management of urological complications attributed to obstetrics and gynecological surgery.',
+    title: 'Scrutinisation and management of urological complications attributed to obstetrics and gynaecological surgery.',
     journal: 'J South Asian Feder Obst Gynae. 2019',
     year: '2019',
     category: 'Female & Obs-Gyne',
@@ -193,6 +194,7 @@ export const publications: Publication[] = [
   },
   {
     id: 23,
+    // TODO: Confirm full co-authors list from CV if desired
     authors: 'Dr. Pritesh Jain (author list on CV archive)',
     title: 'Priapism in acute spinal cord injury: case report.',
     journal: 'Sch J Med Case Rep. 2019;7(4):306–308',
@@ -228,7 +230,7 @@ export const presentations = [
   {
     type: 'Podium Presentation',
     event: 'East Zone Urology Conference, Imphal · 2016',
-    title: 'Urologic complications following obstetrics and gynecological surgery: Our experience in a tertiary care hospital.',
+    title: 'Urologic complications following obstetrics and gynaecological surgery: Our experience in a tertiary care hospital.',
     authors: 'Dr. Pritesh Jain, Dr. Bastab Ghosh, Dr. Dilip Kumar Pal',
   },
   {

@@ -17,6 +17,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageUrl = new URL(doctor.images.ogImage, Astro.site).toString();
 
 const physicianSchema = {
+  priceRange: '₹500–₹700',
+  sameAs: [
+    doctor.socials.googleReviewsUrl,
+    doctor.socials.youtube,
+    doctor.socials.instagram,
+  ],
   '@context': 'https://schema.org',
   '@type': ['Physician', 'MedicalClinic'],
   name: doctor.name,
@@ -58,6 +64,7 @@ const physicianSchema = {
     { '@type': 'CollegeOrUniversity', name: 'JLN Medical College, Ajmer' },
     { '@type': 'CollegeOrUniversity', name: 'Dr. SN Medical College, Jodhpur' },
   ],
+  // Doctor se direct GBP share URL milne par yahan add kar dena
   sameAs: [doctor.socials.youtube, doctor.socials.instagram],
 };
 
@@ -111,7 +118,7 @@ const breadcrumbJsonLd = breadcrumbs?.length
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+Devanagari:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
@@ -123,7 +130,7 @@ const breadcrumbJsonLd = breadcrumbs?.length
     )}
   </head>
 
-  <body class="min-h-screen flex flex-col bg-linen text-ink pb-[64px] md:pb-0">
+  <body class="min-h-screen flex flex-col bg-linen text-ink">
     <Header />
     <main class="flex-1">
       <slot />
@@ -151,7 +158,7 @@ const breadcrumbJsonLd = breadcrumbs?.length
         revealEls.forEach((el) => el.classList.add('is-visible'));
       }
 
-      // 2. Global History-API friendly Drawer Controller (mobile back button closes drawer)
+      // 2. Global History-API friendly Drawer Controller
       const drawer = document.getElementById('booking-drawer');
       const panel = document.getElementById('booking-drawer-panel');
       const backdrop = document.getElementById('booking-drawer-backdrop');
@@ -169,10 +176,10 @@ const breadcrumbJsonLd = breadcrumbs?.length
         tabVideo.setAttribute('aria-selected', String(isVideo));
         tabClinic.classList.toggle('bg-ink', !isVideo);
         tabClinic.classList.toggle('text-linen', !isVideo);
-        tabClinic.classList.toggle('text-slate-muted', isVideo);
+        tabClinic.classList.toggle('text-ink/75', isVideo);
         tabVideo.classList.toggle('bg-ink', isVideo);
         tabVideo.classList.toggle('text-linen', isVideo);
-        tabVideo.classList.toggle('text-slate-muted', !isVideo);
+        tabVideo.classList.toggle('text-ink/75', !isVideo);
         slotGroup.classList.toggle('hidden', isVideo);
         videoNote.classList.toggle('hidden', !isVideo);
       }

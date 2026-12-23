@@ -12,16 +12,29 @@ function extractYouTubeId(raw: string): string {
   return match ? match[1] : '';
 }
 
+// Last-resort offline fallback only (used only if YouTube CDN fails)
+const fallbackPosters: Record<string, string> = {
+  'laser-vs-pneumatic': '/images/treatment-kidney-stone.webp',
+  'dj-stent-removal': '/images/treatment-stricture.webp',
+  'turp-precautions': '/images/treatment-prostate.webp',
+  'long-term-symptoms-tumor': '/images/treatment-laparoscopy.webp',
+  'urethral-stricture': '/images/treatment-stricture.webp',
+};
+
 const enriched = videos.map((v) => {
   const ytId = extractYouTubeId(v.url);
   const isShort = Boolean(v.isShort || /youtube\.com\/shorts\//.test(v.url));
-  const autoThumb = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : '';
+  const sdThumb = ytId ? `https://i.ytimg.com/vi/${ytId}/sddefault.jpg` : '';
+  const hqThumb = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : '';
+  const poster = fallbackPosters[v.id] || '';
   return {
     ...v,
     ytId,
     isShort,
-    displayThumb: v.thumb || autoThumb,
-    fallbackThumb: autoThumb,
+    primaryThumb: v.thumb || sdThumb || hqThumb || poster,
+    thumbThumb: v.thumb || hqThumb || poster,
+    fallbackThumb: hqThumb,
+    posterFallback: poster,
   };
 });
 
@@ -29,18 +42,18 @@ const featured = enriched[0];
 const playlist = enriched.slice(1, 5);
 ---
 
-<section class="py-20 md:py-28 px-5 md:px-10 bg-linen rule-t">
+<section id="videos" class="py-18 md:py-26 px-5 md:px-10 bg-linen rule-t">
   <div class="max-w-[1340px] mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 reveal">
       <div>
         <p class="kicker text-brass mb-3">05 / Patient Education Journal</p>
-        <h2 class="display-lg">
-          {doctor.ratings.youtubeViews.slice(0, 1)}.38M+ views helping patients <em>understand before deciding.</em>
+        <h2 class="display-lg text-ink">
+          5.38M+ views helping patients <em>understand before deciding.</em>
         </h2>
       </div>
-      <a href="/videos/" class="editorial-link text-[0.92rem] font-medium text-ink shrink-0">
+      <a href="/videos/" class="editorial-link text-[0.95rem] font-semibold text-ink shrink-0">
         <span>Browse all videos</span>
-        <span>→</span>
+        <span aria-hidden="true">→</span>
       </a>
     </div>
 
@@ -58,52 +71,58 @@ const playlist = enriched.slice(1, 5);
           data-video-title={featured.title}
         >
           <div class="relative aspect-[16/10] bg-ink rounded-[8px] overflow-hidden shadow-[0_14px_34px_-18px_rgba(24,26,24,0.28)]">
-            <div class="absolute inset-0 flex flex-col justify-between p-6 md:p-8 bg-[linear-gradient(135deg,#181A18_0%,#24332E_100%)] text-linen">
-              <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center gap-2 kicker text-brass-light">
-                  <BrandIcons name={featured.platform === 'Instagram Reel' ? 'instagram' : 'youtube'} class="w-4 h-4" />
-                  <span>{featured.platform} · {featured.category}</span>
-                </span>
-                <span class="kicker text-slate-dark">{featured.duration}</span>
-              </div>
-              <p class="font-display text-[1.7rem] md:text-[2.2rem] leading-[1.15] max-w-[460px]" lang="hi">
-                {featured.titleHi ?? featured.title}
-              </p>
-            </div>
-            {featured.displayThumb && (
+            {featured.primaryThumb && (
               <img
-                src={featured.displayThumb}
+                src={featured.primaryThumb}
                 data-fallback={featured.fallbackThumb}
+                data-poster={featured.posterFallback}
                 alt={featured.title}
                 loading="lazy"
-                onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;}else{this.remove();}"
-                class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500"
+                referrerpolicy="no-referrer"
+                onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else if(this.dataset.poster){this.src=this.dataset.poster;this.dataset.poster='';}else{this.remove();}"
+                onload="if(this.naturalWidth > 0 && this.naturalWidth <= 120 && this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}"
+                class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
               />
             )}
-            <div class="absolute inset-0 bg-ink/15 group-hover:bg-ink/25 transition-colors flex items-center justify-center">
-              <span class="w-16 h-16 rounded-full bg-linen/95 text-ink flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
-                <svg class="w-5 h-5 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="5,3 19,12 5,21" />
-                </svg>
-              </span>
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-ink/35 transition-colors flex flex-col justify-between p-4 md:p-6">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 bg-ink/80 backdrop-blur-sm text-linen font-mono text-[0.75rem] font-medium px-3 py-1 rounded-[4px]">
+                  <BrandIcons name={featured.platform === 'Instagram Reel' ? 'instagram' : 'youtube'} class="w-3.5 h-3.5" />
+                  <span>{featured.platform}</span>
+                </span>
+                <span class="bg-ink/80 text-linen font-mono text-[0.75rem] font-medium px-2.5 py-1 rounded-[4px]">
+                  {featured.duration}
+                </span>
+              </div>
+
+              <div class="flex items-end justify-between gap-4">
+                <p class="font-display text-[1.22rem] sm:text-[1.45rem] md:text-[1.68rem] leading-[1.2] text-linen max-w-[460px]" lang="hi">
+                  {featured.titleHi ?? featured.title}
+                </p>
+                <span class="w-14 h-14 md:w-16 md:h-16 shrink-0 rounded-full bg-linen text-ink flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                </span>
+              </div>
             </div>
           </div>
 
           <div class="mt-5 flex items-baseline justify-between gap-4">
-            <h3 class="font-display text-[1.5rem] md:text-[1.75rem] leading-snug text-ink group-hover:text-pine transition-colors">
+            <h3 class="font-display text-[1.42rem] md:text-[1.68rem] leading-snug text-ink group-hover:text-pine transition-colors">
               {featured.title}
             </h3>
             <span class="kicker text-brass shrink-0">
               {featured.ytId ? 'Play ▶' : 'Watch ↗'}
             </span>
           </div>
-          <p class="mt-2 text-slate-muted text-[0.95rem] max-w-[600px]">{featured.summary}</p>
+          <p class="mt-2 text-slate-muted text-[0.96rem] max-w-[600px] leading-relaxed">{featured.summary}</p>
         </a>
       </div>
 
       <!-- Editorial Playlist -->
       <div class="lg:col-span-5 rule-t reveal">
-       {playlist.map((vid, idx) => (
+        {playlist.map((vid, idx) => (
           <a
             href={vid.url}
             target="_blank"
@@ -114,49 +133,46 @@ const playlist = enriched.slice(1, 5);
             data-video-url={vid.url}
             data-video-title={vid.title}
           >
-            {/* Side Thumbnail (YouTube auto + Insta local cover) */}
-            <div class="relative w-20 h-20 shrink-0 rounded-[6px] overflow-hidden bg-ink">
-              <div class="absolute inset-0 bg-[linear-gradient(135deg,#181A18_0%,#24332E_100%)] flex items-center justify-center">
-                <BrandIcons name={vid.platform === 'Instagram Reel' ? 'instagram' : 'youtube'} class="w-5 h-5" />
-              </div>
-              {vid.displayThumb && (
+            <div class="relative w-[84px] h-[84px] shrink-0 rounded-[6px] overflow-hidden bg-ink">
+              {vid.thumbThumb && (
                 <img
-                  src={vid.displayThumb}
-                  data-fallback={vid.fallbackThumb}
+                  src={vid.thumbThumb}
+                  data-poster={vid.posterFallback}
                   alt={vid.title}
                   loading="lazy"
-                  onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;}else{this.remove();}"
-                  class="relative z-10 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                  referrerpolicy="no-referrer"
+                  onerror="if(this.dataset.poster){this.src=this.dataset.poster;this.dataset.poster='';}else{this.remove();}"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                 />
               )}
-              <span class="absolute bottom-1 right-1 z-20 w-5 h-5 rounded-full bg-linen/90 text-ink flex items-center justify-center text-[9px] shadow">
+              <span class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-linen text-ink flex items-center justify-center text-[10px] font-bold shadow">
                 {vid.ytId ? '▶' : '↗'}
               </span>
             </div>
 
             <div class="flex-1 min-w-0">
-              <p class="kicker text-[10px] text-brass inline-flex items-center gap-1.5">
-                <BrandIcons name={vid.platform === 'Instagram Reel' ? 'instagram' : 'youtube'} class="w-3 h-3" />
+              <p class="font-mono text-[0.74rem] font-medium text-brass inline-flex items-center gap-1.5">
+                <BrandIcons name={vid.platform === 'Instagram Reel' ? 'instagram' : 'youtube'} class="w-3.5 h-3.5 shrink-0" />
                 <span>0{idx + 2} · {vid.platform} · {vid.duration}</span>
               </p>
-              <h3 class="font-display text-[1.12rem] leading-snug mt-1 text-ink group-hover:text-pine transition-colors">
+              <h3 class="font-display text-[1.16rem] leading-snug mt-1 text-ink group-hover:text-pine transition-colors">
                 {vid.titleHi ? <span lang="hi">{vid.titleHi}</span> : vid.title}
               </h3>
-              <p class="text-[0.83rem] text-slate-muted mt-0.5 line-clamp-2 leading-relaxed">{vid.summary}</p>
+              <p class="text-[0.86rem] text-slate-muted mt-0.5 line-clamp-2 leading-relaxed">{vid.summary}</p>
             </div>
           </a>
         ))}
-        
-        <div class="pt-6 flex flex-wrap gap-6 text-[0.875rem]">
+
+        <div class="pt-6 flex flex-wrap gap-6 text-[0.94rem] font-medium">
           <a href={doctor.socials.youtube} target="_blank" rel="noopener noreferrer" class="editorial-link text-ink">
             <BrandIcons name="youtube" class="w-4 h-4" />
             <span>YouTube ({doctor.ratings.youtubeSubscribers})</span>
-            <span>↗</span>
+            <span aria-hidden="true">↗</span>
           </a>
           <a href={doctor.socials.instagram} target="_blank" rel="noopener noreferrer" class="editorial-link text-ink">
             <BrandIcons name="instagram" class="w-4 h-4" />
             <span>Instagram {doctor.socials.instagramHandle}</span>
-            <span>↗</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -174,23 +190,23 @@ const playlist = enriched.slice(1, 5);
 >
   <div id="video-lightbox-box" class="w-full max-w-[920px]">
     <div class="flex items-center justify-between gap-4 text-linen mb-3">
-      <p id="video-lightbox-title" class="kicker text-brass-light truncate"></p>
+      <p id="video-lightbox-title" class="font-mono text-[0.8rem] text-brass-light truncate"></p>
       <div class="flex items-center gap-5 shrink-0">
         <a
           id="video-lightbox-ext"
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          class="kicker text-linen/80 hover:text-brass-light"
+          class="font-mono text-[0.8rem] text-linen hover:text-brass-light"
         >
           YouTube ↗
         </a>
         <button
           id="video-lightbox-close"
           type="button"
-          class="kicker text-linen hover:text-brass-light cursor-pointer"
+          class="font-mono text-[0.82rem] font-semibold text-linen hover:text-brass-light cursor-pointer"
         >
-          Close [ESC]
+          Close ×
         </button>
       </div>
     </div>
@@ -220,7 +236,6 @@ const playlist = enriched.slice(1, 5);
       const title = link.getAttribute('data-video-title') || '';
       const isShort = link.getAttribute('data-video-short') === 'true';
 
-      // Instagram Reel ya khaali channel link ko normal anchor ki tarah open hone do
       if (!id) return;
 
       e.preventDefault();

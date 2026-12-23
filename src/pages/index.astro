@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TreatmentIndex from '../components/TreatmentIndex.astro';
 import VideoSection from '../components/VideoSection.astro';
+import DjStentGuideCard from '../components/DjStentGuideCard.astro';
 import BrandIcons from '../components/BrandIcons.astro';
 import { doctor, careerTimeline } from '../data/doctor';
 import { publications, awards } from '../data/publications';
@@ -11,14 +12,45 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
 
 <BaseLayout
   title="Dr. Pritesh Jain — Urologist & Kidney Stone Specialist in Jodhpur"
-  description="Dr. Pritesh Jain (MBBS, MS, MCh Urology IPGMER, DNB, RMC 28060). Specialist kidney stone surgery (URSL, PCNL), prostate care, reconstructive urology & online consultation in Jodhpur."
+  description="Trusted urologist in Jodhpur — Dr. Pritesh Jain (MBBS, MS, MCh Urology IPGMER, DNB, RMC 28060). In-clinic OPD ₹500, Online Video ₹700. Kidney stone, prostate & reconstructive urology."
 >
   <!-- 1. ASYMMETRIC EDITORIAL HERO -->
-  <section class="pt-12 md:pt-16 pb-12 px-5 md:px-10 bg-linen">
-    <div class="max-w-[1340px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+  <section id="hero-section" class="pt-5 md:pt-14 pb-10 md:pb-12 px-4 sm:px-5 md:px-10 bg-linen">
+    <div class="max-w-[1340px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
       <!-- Left 7 cols -->
       <div class="lg:col-span-7">
-        <p class="kicker text-brass mb-5">
+        <!-- Mobile-only portrait header -->
+        <div class="flex lg:hidden items-center gap-4 mb-5">
+          <div class="w-[108px] sm:w-[128px] aspect-[4/5] shrink-0 rounded-[8px] overflow-hidden bg-surface border border-[rgba(24,26,24,0.12)] shadow-sm">
+            <img
+              src={doctor.images.heroPortrait}
+              alt="Dr. Pritesh Jain, MS MCh Urology — Urologist in Jodhpur"
+              width="400"
+              height="500"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div class="min-w-0">
+            <p class="font-display text-[1.28rem] leading-tight text-ink font-medium">{doctor.name}</p>
+            <p class="font-mono text-[11.5px] font-medium uppercase tracking-[0.06em] text-pine mt-1">
+              MS · MCh Urology · DNB
+            </p>
+            <p class="text-[0.82rem] text-slate-muted mt-1 leading-snug">
+              {doctor.rmcNumber} · Ex-SR AIIMS Jodhpur · IPGMER
+            </p>
+            <div class="mt-2 inline-flex items-center gap-1.5 bg-surface border border-[rgba(24,26,24,0.1)] px-2.5 py-1 rounded-[4px]">
+              <BrandIcons name="google" class="w-3.5 h-3.5" />
+              <span class="text-[0.8rem] font-semibold text-ink">
+                {doctor.ratings.googleScore}★ ({doctor.ratings.googleCount})
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p class="hidden lg:block kicker text-brass mb-4">
           {doctor.credentialsLine} · {doctor.rmcNumber}
         </p>
 
@@ -27,64 +59,59 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
           Clarity in <em>every conversation.</em>
         </h1>
 
-        <p class="mt-6 text-[1.06rem] md:text-[1.12rem] text-ink/78 max-w-[540px] leading-[1.68]">
-          Specialized urological care in Jodhpur by <strong>{doctor.name}</strong> ({doctor.honorsLine}). Kidney stone, prostate, reconstructive, and minimally invasive care — explained calmly, without rush.
+        <p class="mt-4 md:mt-6 text-[1rem] md:text-[1.12rem] text-ink/88 max-w-[560px] leading-[1.68]">
+          Specialised urological care in Jodhpur by <strong>{doctor.name}</strong> ({doctor.honorsLine}). Kidney stone, prostate, reconstructive, and minimally invasive care — explained calmly, without being rushed.
         </p>
 
-        <div class="mt-9 flex flex-wrap items-center gap-6">
+        <div id="hero-cta-row" class="mt-6 md:mt-9 flex flex-wrap items-center gap-3.5 sm:gap-5">
           <button
             type="button"
             data-open-booking
             data-mode="clinic"
-            class="cursor-pointer bg-pine hover:bg-pine-hover text-linen font-medium px-7 py-3.5 rounded-[2px] transition-colors text-[0.94rem]"
+            class="cursor-pointer bg-pine hover:bg-pine-hover text-linen font-semibold px-6 md:px-7 py-3.5 rounded-[4px] transition-colors text-[0.96rem]"
           >
-            Book Clinic / Video Consult
+            Book Appointment
           </button>
-          <a href="#treatments" class="editorial-link text-[0.94rem] font-medium text-ink">
+          <a
+            href={doctor.contact.phoneHref}
+            class="inline-flex items-center gap-2 border border-[rgba(24,26,24,0.28)] bg-surface hover:border-pine text-ink font-semibold px-5 py-3.5 rounded-[4px] transition-colors text-[0.95rem]"
+          >
+            <svg class="w-4 h-4 text-pine shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>Call Clinic</span>
+          </a>
+          <a href="#treatments" class="hidden sm:inline-flex editorial-link text-[0.95rem] font-medium text-ink">
             <span>Explore Treatments</span>
-            <span>→</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
 
-        <p class="mt-8 kicker text-[10.5px] text-slate-muted">
-          {doctor.hospitalName} · Pal Road, Jodhpur · {doctor.hours.summary}
+        <p class="mt-5 md:mt-7 font-mono text-[0.8rem] text-slate-muted leading-relaxed">
+          In-Clinic OPD: <strong class="text-ink">{doctor.fees.clinicDisplay}</strong> · Online Video: <strong class="text-ink">{doctor.fees.videoDisplay}</strong>
+          <br class="sm:hidden" />
+          <span class="hidden sm:inline"> · </span>
+          {doctor.hours.summary}
         </p>
       </div>
 
-      <!-- Right 5 cols: Tall Uncropped Editorial Portrait Frame -->
-      <div class="lg:col-span-5">
+      <!-- Right 5 cols: Desktop Clean Portrait Card -->
+      <div class="hidden lg:block lg:col-span-5">
         <figure class="relative">
-          <div class="relative aspect-[4/5] w-full max-w-[460px] lg:ml-auto rounded-[2px] overflow-hidden bg-stone">
-            <div class="absolute inset-0 flex flex-col justify-between p-7 bg-[linear-gradient(160deg,#ECE8DF_0%,#DDD6C7_100%)] text-ink">
-              <div class="flex justify-between items-center kicker text-[10px] text-slate-muted">
-                <span>Portrait · 4:5</span>
-                <span>{doctor.rmcNumber}</span>
-              </div>
-              <div class="my-auto text-center">
-                <span class="font-display italic text-[4.5rem] leading-none text-pine/30">PJ</span>
-                <p class="kicker text-[10px] text-slate-muted mt-3">
-                  Replace at public/images/dr-pritesh-portrait.webp
-                </p>
-              </div>
-              <div class="rule-t pt-3 flex justify-between text-[0.78rem] text-slate-muted">
-                <span>{doctor.name}</span>
-                <span>Jodhpur</span>
-              </div>
-            </div>
+          <div class="relative aspect-[4/5] w-full max-w-[440px] lg:ml-auto rounded-[8px] overflow-hidden bg-surface border border-[rgba(24,26,24,0.1)] shadow-[0_14px_38px_-20px_rgba(24,26,24,0.18)]">
             <img
               src={doctor.images.heroPortrait}
               alt="Dr. Pritesh Jain, MS MCh Urology — Consultant Urologist and Kidney Stone Specialist in Jodhpur"
               title="Dr. Pritesh Jain — Urologist at Preksha Hospital, Jodhpur"
               width="800"
-              height="800"
+              height="1000"
               loading="eager"
               decoding="async"
               fetchpriority="high"
-              onerror="this.remove()"
-              class="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
+              class="w-full h-full object-cover object-top"
             />
           </div>
-          <figcaption class="max-w-[460px] lg:ml-auto mt-3 flex justify-between items-center kicker text-[10px] text-slate-muted">
+          <figcaption class="max-w-[440px] lg:ml-auto mt-3 flex justify-between items-center font-mono text-[0.78rem] text-slate-muted">
             <span>Dr. Pritesh Jain · Urologist, Jodhpur</span>
             <span>Ex-SR AIIMS · IPGMER</span>
           </figcaption>
@@ -92,17 +119,17 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
       </div>
     </div>
 
-    <!-- Bottom Ledger Strip with Platform Logos & Stars -->
-    <div class="max-w-[1340px] mx-auto mt-14 md:mt-16 bg-surface border border-[rgba(24,26,24,0.08)] shadow-[0_8px_28px_-18px_rgba(24,26,24,0.14)] rounded-[8px] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[rgba(24,26,24,0.09)]">
+    <!-- Bottom Ledger Strip -->
+    <div class="max-w-[1340px] mx-auto mt-8 md:mt-14 bg-surface border border-[rgba(24,26,24,0.1)] shadow-[0_8px_28px_-18px_rgba(24,26,24,0.14)] rounded-[8px] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[rgba(24,26,24,0.1)]">
       {doctor.metrics.map((m) => (
-        <div class="py-5 md:py-6 px-5 lg:px-6 flex flex-col gap-1.5">
-          <div class="flex items-center gap-2.5">
-            {m.label.includes('Google') && <BrandIcons name="google" class="w-5 h-5" />}
-            {m.label.includes('YouTube') && <BrandIcons name="youtube" class="w-5 h-5" />}
-            <p class="font-display text-[1.6rem] md:text-[1.95rem] leading-none text-ink">{m.value}</p>
+        <div class="py-4 md:py-6 px-4 md:px-6 flex flex-col gap-1.5">
+          <div class="flex items-center gap-2">
+            {m.label.includes('Google') && <BrandIcons name="google" class="w-5 h-5 shrink-0" />}
+            {m.label.includes('YouTube') && <BrandIcons name="youtube" class="w-5 h-5 shrink-0" />}
+            <p class="font-display text-[1.48rem] md:text-[1.92rem] leading-none text-ink">{m.value}</p>
           </div>
           {m.label.includes('Google') && <BrandIcons name="stars" class="w-3.5 h-3.5" />}
-          <p class="kicker text-[10px] text-slate-muted">{m.label}</p>
+          <p class="font-mono text-[0.76rem] md:text-[0.8rem] text-slate-muted font-medium">{m.label}</p>
         </div>
       ))}
     </div>
@@ -112,65 +139,65 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
   <TreatmentIndex />
 
   <!-- 3. DARK EDITORIAL BAND — ACADEMIC & SURGICAL PEDIGREE -->
-  <section class="bg-ink text-linen py-20 md:py-28 px-5 md:px-10">
+  <section class="bg-ink text-linen py-18 md:py-26 px-5 md:px-10">
     <div class="max-w-[1340px] mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 rule-dark-b reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 rule-dark-b reveal">
         <div class="lg:col-span-5">
-          <p class="kicker text-brass-light mb-3">03 / Academic & Surgical Pedigree</p>
+          <p class="kicker text-brass-light mb-3">03 / Academic &amp; Surgical Pedigree</p>
           <h2 class="display-lg text-linen">
             Trained across India’s premier <em>tertiary institutions.</em>
           </h2>
-          <p class="mt-6 text-slate-dark text-[0.98rem] leading-relaxed max-w-[420px]">
+          <p class="mt-6 text-slate-dark text-[1rem] leading-relaxed max-w-[430px]">
             From Dr. SN Medical College Jodhpur and JLN Ajmer to MCh Urology at IPGMER Kolkata and Senior Residency at AIIMS Jodhpur — bringing teaching-hospital discipline to everyday private practice.
           </p>
           <div class="mt-8 flex flex-wrap gap-6">
-            <a href="/dr-pritesh-jain/" class="editorial-link text-brass-light text-[0.92rem]">
+            <a href="/dr-pritesh-jain/" class="editorial-link text-brass-light text-[0.95rem]">
               <span>Full credentials</span>
-              <span>→</span>
+              <span aria-hidden="true">→</span>
             </a>
-            <a href="/research-publications/" class="editorial-link text-linen/85 text-[0.92rem]">
+            <a href="/research-publications/" class="editorial-link text-linen text-[0.95rem]">
               <span>All 23 publications</span>
-              <span>→</span>
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
 
-        <div class="lg:col-span-7 divide-y divide-[rgba(246,244,239,0.14)] rule-dark-t">
+        <div class="lg:col-span-7 divide-y divide-[rgba(246,244,239,0.16)] rule-dark-t">
           {careerTimeline.slice(0, 5).map((item) => (
             <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-              <p class="sm:col-span-3 kicker text-[10.5px] text-brass-light">{item.period}</p>
+              <p class="sm:col-span-3 kicker text-brass-light">{item.period}</p>
               <div class="sm:col-span-9">
-                <h3 class="font-display text-[1.32rem] text-linen">{item.title}</h3>
-                <p class="text-[0.9rem] text-linen/75 mt-0.5">{item.institution}</p>
+                <h3 class="font-display text-[1.35rem] text-linen">{item.title}</h3>
+                <p class="text-[0.95rem] text-linen/85 mt-0.5">{item.institution}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <!-- Featured Research & Honors Strip -->
+      <!-- Featured Research & Honours Strip -->
       <div class="pt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 reveal">
         <div class="lg:col-span-7">
           <p class="kicker text-slate-dark mb-5">Selected Peer-Reviewed Publications</p>
           <ul class="space-y-5">
             {featuredPapers.map((p) => (
               <li class="pb-5 rule-dark-b last:border-b-0">
-                <p class="font-display text-[1.15rem] leading-snug text-linen">{p.title}</p>
-                <p class="kicker text-[10px] text-brass-light mt-1.5">{p.journal}</p>
+                <p class="font-display text-[1.18rem] leading-snug text-linen">{p.title}</p>
+                <p class="font-mono text-[0.78rem] text-brass-light mt-1.5">{p.journal}</p>
               </li>
             ))}
           </ul>
         </div>
 
         <div class="lg:col-span-5">
-          <p class="kicker text-slate-dark mb-5">Recognitions & Workshops</p>
+          <p class="kicker text-slate-dark mb-5">Recognitions &amp; Workshops</p>
           <ul class="space-y-5">
             {awards.map((a) => (
               <li class="flex items-start gap-4">
-                <span class="kicker text-brass-light mt-1 shrink-0">{a.year}</span>
+                <span class="kicker text-brass-light mt-0.5 shrink-0">{a.year}</span>
                 <div>
-                  <p class="text-[0.95rem] font-medium text-linen">{a.title}</p>
-                  <p class="text-[0.84rem] text-slate-dark mt-0.5">{a.body}</p>
+                  <p class="text-[0.98rem] font-medium text-linen">{a.title}</p>
+                  <p class="text-[0.9rem] text-slate-dark mt-0.5">{a.body}</p>
                 </div>
               </li>
             ))}
@@ -181,43 +208,43 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
   </section>
 
   <!-- 4. CONSULTATION ETHOS (STONE BAND) -->
-  <section class="bg-stone py-20 md:py-28 px-5 md:px-10">
+  <section class="bg-stone py-18 md:py-26 px-5 md:px-10">
     <div class="max-w-[1340px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
       <div class="lg:col-span-6">
         <p class="kicker text-brass mb-4">04 / Consultation Philosophy</p>
-        <blockquote class="font-display italic text-[1.85rem] md:text-[2.45rem] leading-[1.2] text-ink max-w-[540px]">
+        <blockquote class="font-display italic text-[1.85rem] md:text-[2.4rem] leading-[1.22] text-ink max-w-[540px]">
           “Most anxiety fades the moment a patient truly sees their scan and understands every option in plain words.”
         </blockquote>
-        <p class="mt-6 kicker text-[10.5px] text-slate-muted">
-          Consistent theme across 270 Google patient reviews · {doctor.ratings.googleScore} / 5
+        <p class="mt-6 kicker text-slate-muted">
+          Consistent theme across {doctor.ratings.googleCount} Google patient reviews · {doctor.ratings.googleScore} / 5
         </p>
       </div>
 
-      <div class="lg:col-span-6 rule-t divide-y divide-[rgba(24,26,24,0.12)]">
-        <div class="py-6 flex gap-6">
+      <div class="lg:col-span-6 rule-t divide-y divide-[rgba(24,26,24,0.14)]">
+        <div class="py-6 flex gap-5">
           <span class="kicker text-brass mt-1 shrink-0">01</span>
           <div>
-            <h3 class="font-display text-[1.38rem]">Plain-language scan walkthrough</h3>
-            <p class="text-[0.94rem] text-ink/78 mt-1.5">
+            <h3 class="font-display text-[1.42rem] text-ink">Plain-language scan walkthrough</h3>
+            <p class="text-[0.98rem] text-ink/88 mt-1.5 leading-relaxed">
               Reports, CT films, and ultrasound measurements are explained clearly before recommending medicines or surgery.
             </p>
           </div>
         </div>
-        <div class="py-6 flex gap-6">
+        <div class="py-6 flex gap-5">
           <span class="kicker text-brass mt-1 shrink-0">02</span>
           <div>
-            <h3 class="font-display text-[1.38rem]">Conservative before surgical</h3>
-            <p class="text-[0.94rem] text-ink/78 mt-1.5">
+            <h3 class="font-display text-[1.42rem] text-ink">Conservative before surgical</h3>
+            <p class="text-[0.98rem] text-ink/88 mt-1.5 leading-relaxed">
               Watchful monitoring and medical therapy are prioritised wherever safe — surgical care is timed thoughtfully when genuinely indicated.
             </p>
           </div>
         </div>
-        <div class="py-6 flex gap-6">
+        <div class="py-6 flex gap-5">
           <span class="kicker text-brass mt-1 shrink-0">03</span>
           <div>
-            <h3 class="font-display text-[1.38rem]">Calm recovery & teleconsultation</h3>
-            <p class="text-[0.94rem] text-ink/78 mt-1.5">
-              Supportive nursing care at Preksha Hospital plus structured online follow-ups for patients travelling from outside Jodhpur.
+            <h3 class="font-display text-[1.42rem] text-ink">Calm recovery &amp; teleconsultation</h3>
+            <p class="text-[0.98rem] text-ink/88 mt-1.5 leading-relaxed">
+              Supportive nursing care at Preksha Hospital plus structured online follow-ups ({doctor.fees.videoDisplay}) for patients travelling from outside Jodhpur.
             </p>
           </div>
         </div>
@@ -228,89 +255,115 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
   <!-- 5. DOCUMENTARY VIDEO JOURNAL -->
   <VideoSection />
 
+  <!-- DJ STENT CARE GUIDE PDF (₹199, WhatsApp delivery after UPI screenshot) -->
+  <DjStentGuideCard />
+
   <!-- 6. AUTHENTIC PATIENT LEDGER -->
-  <section class="bg-sage/65 py-20 md:py-28 px-5 md:px-10 rule-t">
+  <section class="bg-sage/65 py-18 md:py-26 px-5 md:px-10 rule-t">
     <div class="max-w-[1340px] mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 reveal">
         <div>
           <p class="kicker text-brass mb-3">06 / Verified Patient Ledger</p>
-          <h2 class="display-lg">Trusted across Jodhpur for <em>calm, attentive care.</em></h2>
+          <h2 class="display-lg text-ink">Trusted across Jodhpur for <em>calm, attentive care.</em></h2>
         </div>
-        <div class="flex flex-wrap items-center gap-4">
+        <div class="flex flex-wrap items-center gap-3">
           <a
             href={doctor.socials.googleReviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2.5 bg-surface border border-[rgba(24,26,24,0.1)] px-4 py-2.5 rounded-[6px] shadow-sm hover:border-pine transition-colors"
+            class="inline-flex items-center gap-2.5 bg-surface border border-[rgba(24,26,24,0.14)] px-4 py-2.5 rounded-[6px] shadow-sm hover:border-pine transition-colors"
           >
             <BrandIcons name="google" class="w-4 h-4" />
-            <BrandIcons name="stars" class="w-3.5 h-3.5" />
-            <span class="text-[0.86rem] font-medium text-ink">
-              {doctor.ratings.googleScore} ({doctor.ratings.googleCount})
+            <span class="text-[0.9rem] font-semibold text-ink">
+              Google {doctor.ratings.googleScore}★ ({doctor.ratings.googleCount})
             </span>
           </a>
-          <div class="inline-flex items-center gap-2.5 bg-surface border border-[rgba(24,26,24,0.1)] px-4 py-2.5 rounded-[6px] shadow-sm">
+          <div class="inline-flex items-center gap-2.5 bg-surface border border-[rgba(24,26,24,0.14)] px-4 py-2.5 rounded-[6px] shadow-sm">
             <BrandIcons name="justdial" />
-            <span class="text-[0.86rem] font-medium text-ink">
-              {doctor.ratings.justdialScore}★ ({doctor.ratings.justdialCount})
+            <span class="text-[0.9rem] font-semibold text-ink">
+              {doctor.ratings.justdialLabel} {doctor.ratings.justdialScore}★ ({doctor.ratings.justdialCount})
             </span>
           </div>
         </div>
       </div>
 
       <!-- Review Topic Chips -->
-      <div class="pb-10 flex flex-wrap gap-2 reveal">
+      <div class="pb-9 flex flex-wrap gap-2 reveal">
         {doctor.reviewTopics.slice(0, 7).map((item) => (
-          <span class="bg-surface/90 border border-[rgba(24,26,24,0.08)] px-3 py-1 rounded-full kicker text-[10px] text-ink/75">
+          <span class="bg-surface border border-[rgba(24,26,24,0.12)] px-3.5 py-1.5 rounded-full font-mono text-[0.76rem] font-medium text-ink/85">
             {item.topic} · {item.count}
           </span>
         ))}
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+      <!-- 3 Genuine Patient Review Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
         {doctor.reviews.map((rev) => (
-          <article class="bg-surface border border-[rgba(24,26,24,0.08)] shadow-[0_8px_24px_-16px_rgba(24,26,24,0.14)] rounded-[8px] p-7 md:p-8 flex flex-col justify-between">
+          <article class="bg-surface border border-[rgba(24,26,24,0.1)] shadow-[0_8px_24px_-16px_rgba(24,26,24,0.14)] rounded-[8px] p-6 md:p-7 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center justify-between gap-3">
                 <BrandIcons name="stars" class="w-4 h-4" />
-                <span class="inline-flex items-center gap-1.5 kicker text-[10px] text-slate-muted">
+                <span class="inline-flex items-center gap-1.5 font-mono text-[0.76rem] font-medium text-slate-muted">
                   <BrandIcons name="google" class="w-3.5 h-3.5" />
                   <span>{rev.date}</span>
                 </span>
               </div>
-              <p class="font-display text-[1.22rem] md:text-[1.35rem] leading-[1.38] mt-4 text-ink">
+              <p class="font-display text-[1.18rem] md:text-[1.24rem] leading-[1.42] mt-4 text-ink">
                 “{rev.quote}”
               </p>
             </div>
-            <div class="mt-6 pt-4 rule-t flex items-center justify-between gap-3">
-              <p class="text-[0.9rem] font-medium text-ink">{rev.author}</p>
-              <span class="kicker text-[9.5px] text-pine bg-sage px-2.5 py-1 rounded-[3px]">{rev.tag}</span>
+            <div class="mt-6 pt-4 rule-t flex flex-col items-start gap-2">
+              <p class="text-[0.95rem] font-semibold text-ink">{rev.author}</p>
+              <span class="font-mono text-[0.74rem] font-medium text-pine bg-sage px-2.5 py-1 rounded-[3px]">{rev.tag}</span>
             </div>
           </article>
         ))}
       </div>
 
+      <!-- Clearly Labelled Feedback Summary -->
+      <div class="mt-6 bg-surface/85 border-l-4 border-pine rounded-r-[6px] px-6 py-4 reveal">
+        <p class="font-mono text-[0.76rem] font-semibold uppercase tracking-[0.06em] text-pine">
+          {doctor.reviewSummary.label}
+        </p>
+        <p class="text-[0.95rem] text-ink/88 mt-1.5 leading-relaxed">
+          {doctor.reviewSummary.text}
+        </p>
+      </div>
+
       <!-- Online Consultation Strip CTA -->
-      <div class="mt-14 bg-pine text-linen p-8 md:p-12 rounded-[8px] flex flex-col md:flex-row md:items-center justify-between gap-8 reveal">
+      <div class="mt-14 bg-pine text-linen p-7 md:p-12 rounded-[8px] flex flex-col md:flex-row md:items-center justify-between gap-8 reveal">
         <div class="max-w-[580px]">
-          <p class="kicker text-brass-light mb-2">Outside Jodhpur or Follow-Up Review?</p>
+          <p class="kicker text-brass-light mb-2">Outside Jodhpur or Follow-Up Review? · Fee: {doctor.fees.videoDisplay}</p>
           <h3 class="display-md text-linen">Book a structured online video consultation.</h3>
-          <p class="text-linen/80 text-[0.94rem] mt-2">
-            Share your ultrasound/CT reports before the call, receive your Google Meet link after verification, and get compliant digital prescription guidance.
+          <p class="text-linen/90 text-[0.98rem] mt-2">
+            Share your ultrasound/CT reports before the call, receive your Google Meet link after verification, and get digital prescription guidance. In-clinic OPD fee: {doctor.fees.clinicDisplay}.
           </p>
         </div>
         <button
           type="button"
           data-open-booking
           data-mode="video"
-          class="cursor-pointer bg-surface text-ink hover:bg-linen font-medium px-6 py-3.5 rounded-[6px] shrink-0 transition-colors inline-flex items-center gap-2.5"
+          class="cursor-pointer bg-surface text-ink hover:bg-linen font-semibold px-6 py-3.5 rounded-[6px] shrink-0 transition-colors inline-flex items-center justify-center gap-2.5"
         >
           <BrandIcons name="whatsapp" class="w-5 h-5" />
-          <span>Request Video Slot →</span>
+          <span>Book Video · {doctor.fees.videoDisplay} →</span>
         </button>
       </div>
     </div>
   </section>
-</BaseLayout> 
+</BaseLayout>
 
-
+<script>
+  const heroCta = document.getElementById('hero-cta-row');
+  const stickyBar = document.querySelector('div.fixed.bottom-0.inset-x-0');
+  if (heroCta && stickyBar && window.matchMedia('(max-width: 767px)').matches && 'IntersectionObserver' in window) {
+    stickyBar.classList.add('transition-transform', 'duration-300');
+    const barObserver = new IntersectionObserver(
+      ([entry]) => {
+        stickyBar.classList.toggle('translate-y-full', entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+    barObserver.observe(heroCta);
+  }
+</script>
