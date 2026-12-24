@@ -3,8 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // Live launch se pehle Dr. Jain ka final domain yahan daalna
-  site: 'https://drpriteshjainurology.com',
+  site: 'https://drpriteshjain.com',
   trailingSlash: 'always',
   output: 'static',
   integrations: [

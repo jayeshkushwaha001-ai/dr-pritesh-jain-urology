@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://drpriteshjainurology.com/sitemap-index.xml
+Sitemap: https://drpriteshjain.com/sitemap-index.xml
