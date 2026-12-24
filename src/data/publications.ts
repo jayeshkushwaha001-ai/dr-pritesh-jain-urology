@@ -206,11 +206,6 @@ export const publications: Publication[] = [
 export const awards = [
   {
     year: '2018',
-    title: 'Second Highest Marks (71%) — MCh Urology Final Examination',
-    body: 'West Bengal University of Health Sciences (WBUHS), Kolkata.',
-  },
-  {
-    year: '2018',
     title: 'Organising Committee — “Robotic Surgery: Expanding Horizons”',
     body: 'National workshop organised by AIIMS Jodhpur and the Vattikuti Foundation (November 2018).',
   },

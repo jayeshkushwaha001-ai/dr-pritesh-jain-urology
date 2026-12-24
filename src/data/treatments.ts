@@ -31,7 +31,7 @@ export const treatments: TreatmentPage[] = [
     title: 'Kidney Stone & Endourology Care',
     seoTitle: 'Kidney Stone Treatment in Jodhpur | URSL, PCNL & Laser | Dr. Pritesh Jain',
     seoDescription:
-      'Evidence-based kidney stone treatment in Jodhpur by MCh Urologist Dr. Pritesh Jain (RMC 28060). URSL, PCNL, Mini-PCNL, RIRS evaluation, DJ stent care & diet prevention.',
+      'Evidence-based kidney stone treatment in Jodhpur by MCh Urologist Dr. Pritesh Jain (RMC 28860 & 18675). URSL, PCNL, Mini-PCNL, RIRS evaluation, DJ stent care & diet prevention.',
     tags: 'URSL · PCNL · RIRS · DJ Stent',
     symptomTeaser: 'Sudden flank pain, nausea, burning urination, or stone seen on ultrasound?',
     lead: 'Not every kidney stone requires surgery. Treatment begins by matching stone size, density, and position on imaging to the least invasive, safest path.',
@@ -99,7 +99,7 @@ export const treatments: TreatmentPage[] = [
     title: 'Prostate Care, BPH & Bladder Function',
     seoTitle: 'Prostate Treatment in Jodhpur | BPH, TURP & Urinary Specialist | Dr. Pritesh Jain',
     seoDescription:
-      'Specialist prostate enlargement (BPH), TURP/TUIP, chronic prostatitis, nocturia & urinary flow evaluation in Jodhpur by Dr. Pritesh Jain (MCh Urology, RMC 28060).',
+      'Specialist prostate enlargement (BPH), TURP/TUIP, chronic prostatitis, nocturia & urinary flow evaluation in Jodhpur by Dr. Pritesh Jain (MCh Urology, RMC 28860 & 18675).',
     tags: 'BPH · TURP · TUIP · Prostatitis · Nocturia',
     symptomTeaser: 'Waking up 3+ times at night, weak stream, or feeling your bladder never empties?',
     lead: 'Urinary slowing and frequent nighttime trips are treatable medical conditions — not something men over 50 simply have to accept.',
@@ -230,13 +230,13 @@ export const treatments: TreatmentPage[] = [
     title: 'Laparoscopic Urology & Uro-Oncology',
     seoTitle: 'Laparoscopic Urologist & Uro-Oncology in Jodhpur | Dr. Pritesh Jain',
     seoDescription:
-      'Minimally invasive laparoscopic urology & diagnostic evaluation for kidney, bladder, prostate & testicular tumours in Jodhpur by Dr. Pritesh Jain (MCh, Ex-AIIMS SR).',
+    'Minimally invasive laparoscopic urology & diagnostic evaluation for kidney, bladder, prostate & testicular tumours in Jodhpur by Dr. Pritesh Jain (MCh, AIIMS Alumni).',
     tags: 'TURBT · Kidney/Bladder Tumours · Laparoscopy',
     symptomTeaser: 'Painless blood in urine, incidental kidney mass on scan, or ureteric obstruction?',
     lead: 'Structured, evidence-led evaluation for kidney, bladder, prostate, and testicular conditions — prioritising timely diagnosis and minimally invasive pathways.',
     overview: [
       'Painless blood in the urine (haematuria) or an unexpected kidney mass on routine ultrasound deserves prompt, calm specialist review rather than panic or delay.',
-      'Drawing on extensive OPD and operative exposure at IPGMER Kolkata and AIIMS Jodhpur — including laparoscopic procedures and participation in AIIMS–Vattikuti robotic surgery academic forums — Dr. Pritesh Jain provides thorough staging, clear counselling, and tailored surgical or multidisciplinary oncology pathways.',
+      'Drawing on extensive OPD and operative exposure at IPGMER Kolkata and AIIMS — including laparoscopic procedures and participation in AIIMS–Vattikuti robotic surgery academic forums — Dr. Pritesh Jain provides thorough staging, clear counselling, and tailored surgical or multidisciplinary oncology pathways.',
     ],
     whenToConsult: [
       'Visible or microscopic blood in urine without pain',

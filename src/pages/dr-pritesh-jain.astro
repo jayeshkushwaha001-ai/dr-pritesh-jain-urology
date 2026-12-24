@@ -5,8 +5,8 @@ import { awards, presentations } from '../data/publications';
 ---
 
 <BaseLayout
-  title="About Dr. Pritesh Jain | MCh Urology (IPGMER), DNB, Ex-AIIMS Jodhpur"
-  description="Credentials, surgical training, education timeline, academic honours & Preksha Hospital practice of Dr. Pritesh Jain (RMC 28060), Urologist in Jodhpur."
+  title="About Dr. Pritesh Jain | MCh Urology, DNB, AIIMS Alumni"
+  description={`Credentials, surgical training, education timeline, academic honours & Preksha Hospital practice of ${doctor.name} (${doctor.rmcNumber}), Renal Transplant, Robotic & Laser Surgeon in Jodhpur.`}
   breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'About Dr. Pritesh Jain', url: '/dr-pritesh-jain/' }]}
 >
   <section class="bg-linen pt-14 md:pt-20 pb-20 px-5 md:px-10">
@@ -15,7 +15,7 @@ import { awards, presentations } from '../data/publications';
         <div class="relative aspect-[4/5] bg-surface border border-[rgba(24,26,24,0.1)] shadow-sm rounded-[8px] overflow-hidden">
           <img
             src={doctor.images.consultScene}
-            alt="Dr. Pritesh Jain (MCh Urology, DNB, RMC 28060) — Consultant Urologist at Preksha Hospital, Pal Road, Jodhpur"
+            alt="Dr. Pritesh Jain (MCh Urology, DNB, AIIMS Alumni) — Renal Transplant, Robotic & Laser Surgeon at Preksha Hospital, Pal Road, Jodhpur"
             width="800"
             height="1000"
             loading="eager"
@@ -44,10 +44,10 @@ import { awards, presentations } from '../data/publications';
 
         <div class="mt-8 space-y-4 text-[1.03rem] text-ink/88 leading-[1.72]">
           <p>
-            Trained across Rajasthan and West Bengal’s leading teaching institutions, Dr. Pritesh Jain brings super-speciality MCh Urology training from IPGMER Kolkata and Senior Residency exposure at AIIMS Jodhpur back to patients across Jodhpur and western Rajasthan.
+            Dr. Pritesh Jain completed his MCh Urology from IPGMER Kolkata, one of India’s premier institutes, and worked at AIIMS before bringing super-speciality urology care to patients across Jodhpur and western Rajasthan. He is a Renal Transplant Surgeon and Robotic &amp; Laser Surgeon with more than 15,000 successful urological surgeries.
           </p>
           <p>
-            His clinical work spans endourology and laser kidney stone surgery, benign prostate management, urethral reconstruction, female urology, male infertility, and uro-oncology evaluations — paired with public health education followed by millions of viewers on YouTube and Instagram.
+            His clinical work spans endourology and laser kidney stone surgery, benign prostate management, urethral reconstruction, paediatric urology, female urology, male infertility, and uro-oncology evaluations — paired with public health education followed by millions of viewers on YouTube and Instagram.
           </p>
           <p>
             Dr. Jain practices alongside {doctor.sisterClinic.doctor} ({doctor.sisterClinic.credentials}) at the Preksha Hospital &amp; IVF Centre campus, enabling coordinated care for both gynaecological-urology overlaps and couple fertility evaluations.
@@ -162,7 +162,7 @@ import { awards, presentations } from '../data/publications';
           ))}
         </div>
         <a href="/research-publications/" class="editorial-link text-pine font-semibold mt-6">
-          <span>View all 23 indexed publications</span>
+          <span>Publications</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>

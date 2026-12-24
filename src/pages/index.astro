@@ -11,8 +11,8 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
 ---
 
 <BaseLayout
-  title="Dr. Pritesh Jain — Urologist & Kidney Stone Specialist in Jodhpur"
-  description="Trusted urologist in Jodhpur — Dr. Pritesh Jain (MBBS, MS, MCh Urology IPGMER, DNB, RMC 28060). In-clinic OPD ₹500, Online Video ₹700. Kidney stone, prostate & reconstructive urology."
+  title="Dr. Pritesh Jain — Urologist, Renal Transplant, Robotic & Laser Surgeon in Jodhpur"
+  description="Dr. Pritesh Jain (MBBS, MS, MCh Urology, DNB, AIIMS Alumni, RMC 28860 & 18675) — Renal Transplant, Robotic & Laser Surgeon in Jodhpur with more than 15,000 successful urological surgeries. In-clinic OPD ₹500, Online Video ₹700."
 >
   <!-- 1. ASYMMETRIC EDITORIAL HERO -->
   <section id="hero-section" class="pt-5 md:pt-14 pb-10 md:pb-12 px-4 sm:px-5 md:px-10 bg-linen">
@@ -35,11 +35,14 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
           </div>
           <div class="min-w-0">
             <p class="font-display text-[1.28rem] leading-tight text-ink font-medium">{doctor.name}</p>
-            <p class="font-mono text-[11.5px] font-medium uppercase tracking-[0.06em] text-pine mt-1">
+            <p class="font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-pine mt-1">
               MS · MCh Urology · DNB
             </p>
-            <p class="text-[0.82rem] text-slate-muted mt-1 leading-snug">
-              {doctor.rmcNumber} · Ex-SR AIIMS Jodhpur · IPGMER
+            <p class="text-[0.8rem] text-ink/85 mt-0.5 leading-snug font-medium">
+              Renal Transplant, Robotic &amp; Laser Surgeon
+            </p>
+            <p class="text-[0.78rem] text-slate-muted mt-1 leading-snug">
+              {doctor.rmcNumber} · AIIMS Alumni
             </p>
             <div class="mt-2 inline-flex items-center gap-1.5 bg-surface border border-[rgba(24,26,24,0.1)] px-2.5 py-1 rounded-[4px]">
               <BrandIcons name="google" class="w-3.5 h-3.5" />
@@ -51,7 +54,7 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
         </div>
 
         <p class="hidden lg:block kicker text-brass mb-4">
-          {doctor.credentialsLine} · {doctor.rmcNumber}
+          {doctor.credentialsLine} · AIIMS Alumni · {doctor.rmcNumber}
         </p>
 
         <h1 class="display-xl text-ink">
@@ -59,8 +62,8 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
           Clarity in <em>every conversation.</em>
         </h1>
 
-        <p class="mt-4 md:mt-6 text-[1rem] md:text-[1.12rem] text-ink/88 max-w-[560px] leading-[1.68]">
-          Specialised urological care in Jodhpur by <strong>{doctor.name}</strong> ({doctor.honorsLine}). Kidney stone, prostate, reconstructive, and minimally invasive care — explained calmly, without being rushed.
+        <p class="mt-4 md:mt-6 text-[1rem] md:text-[1.12rem] text-ink/88 max-w-[580px] leading-[1.68]">
+          Specialised urological care in Jodhpur by <strong>{doctor.name}</strong> ({doctor.honorsLine}) — Renal Transplant Surgeon and Robotic &amp; Laser Surgeon with more than 15,000 successful urological surgeries. Kidney stone, prostate, paediatric, reconstructive, and minimally invasive care — explained calmly, without being rushed.
         </p>
 
         <div id="hero-cta-row" class="mt-6 md:mt-9 flex flex-wrap items-center gap-3.5 sm:gap-5">
@@ -101,7 +104,7 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
           <div class="relative aspect-[4/5] w-full max-w-[440px] lg:ml-auto rounded-[8px] overflow-hidden bg-surface border border-[rgba(24,26,24,0.1)] shadow-[0_14px_38px_-20px_rgba(24,26,24,0.18)]">
             <img
               src={doctor.images.heroPortrait}
-              alt="Dr. Pritesh Jain, MS MCh Urology — Consultant Urologist and Kidney Stone Specialist in Jodhpur"
+              alt="Dr. Pritesh Jain, MS MCh Urology, AIIMS Alumni — Renal Transplant, Robotic & Laser Surgeon in Jodhpur"
               title="Dr. Pritesh Jain — Urologist at Preksha Hospital, Jodhpur"
               width="800"
               height="1000"
@@ -111,25 +114,25 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
               class="w-full h-full object-cover object-top"
             />
           </div>
-          <figcaption class="max-w-[440px] lg:ml-auto mt-3 flex justify-between items-center font-mono text-[0.78rem] text-slate-muted">
-            <span>Dr. Pritesh Jain · Urologist, Jodhpur</span>
-            <span>Ex-SR AIIMS · IPGMER</span>
+          <figcaption class="max-w-[440px] lg:ml-auto mt-3 flex flex-wrap justify-between items-center gap-2 font-mono text-[0.76rem] text-slate-muted">
+            <span>Renal Transplant · Robotic &amp; Laser Surgeon</span>
+            <span>AIIMS Alumni</span>
           </figcaption>
         </figure>
       </div>
     </div>
 
     <!-- Bottom Ledger Strip -->
-    <div class="max-w-[1340px] mx-auto mt-8 md:mt-14 bg-surface border border-[rgba(24,26,24,0.1)] shadow-[0_8px_28px_-18px_rgba(24,26,24,0.14)] rounded-[8px] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[rgba(24,26,24,0.1)]">
+    <div class="max-w-[1340px] mx-auto mt-8 md:mt-14 bg-surface border border-[rgba(24,26,24,0.1)] shadow-[0_8px_28px_-18px_rgba(24,26,24,0.14)] rounded-[8px] grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[rgba(24,26,24,0.1)]">
       {doctor.metrics.map((m) => (
-        <div class="py-4 md:py-6 px-4 md:px-6 flex flex-col gap-1.5">
+        <div class="py-4 md:py-6 px-4 md:px-5 flex flex-col gap-1.5 last:col-span-2 last:lg:col-span-1">
           <div class="flex items-center gap-2">
             {m.label.includes('Google') && <BrandIcons name="google" class="w-5 h-5 shrink-0" />}
             {m.label.includes('YouTube') && <BrandIcons name="youtube" class="w-5 h-5 shrink-0" />}
-            <p class="font-display text-[1.48rem] md:text-[1.92rem] leading-none text-ink">{m.value}</p>
+            <p class="font-display text-[1.48rem] md:text-[1.85rem] leading-none text-ink">{m.value}</p>
           </div>
           {m.label.includes('Google') && <BrandIcons name="stars" class="w-3.5 h-3.5" />}
-          <p class="font-mono text-[0.76rem] md:text-[0.8rem] text-slate-muted font-medium">{m.label}</p>
+          <p class="font-mono text-[0.75rem] md:text-[0.78rem] text-slate-muted font-medium">{m.label}</p>
         </div>
       ))}
     </div>
@@ -148,7 +151,7 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
             Trained across India’s premier <em>tertiary institutions.</em>
           </h2>
           <p class="mt-6 text-slate-dark text-[1rem] leading-relaxed max-w-[430px]">
-            From Dr. SN Medical College Jodhpur and JLN Ajmer to MCh Urology at IPGMER Kolkata and Senior Residency at AIIMS Jodhpur — bringing teaching-hospital discipline to everyday private practice.
+            MCh Urology from IPGMER Kolkata — one of India’s premier institutes — and worked at AIIMS, bringing teaching-hospital discipline to everyday private practice.
           </p>
           <div class="mt-8 flex flex-wrap gap-6">
             <a href="/dr-pritesh-jain/" class="editorial-link text-brass-light text-[0.95rem]">
@@ -156,14 +159,14 @@ const featuredPapers = publications.filter((p) => p.featured).slice(0, 4);
               <span aria-hidden="true">→</span>
             </a>
             <a href="/research-publications/" class="editorial-link text-linen text-[0.95rem]">
-              <span>All 23 publications</span>
+              <span>Publications</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
 
         <div class="lg:col-span-7 divide-y divide-[rgba(246,244,239,0.16)] rule-dark-t">
-          {careerTimeline.slice(0, 5).map((item) => (
+          {careerTimeline.slice(0, 4).map((item) => (
             <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
               <p class="sm:col-span-3 kicker text-brass-light">{item.period}</p>
               <div class="sm:col-span-9">

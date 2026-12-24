@@ -1,10 +1,10 @@
 export const doctor = {
   name: 'Dr. Pritesh Jain',
   nameHi: 'डॉ. प्रीतेश जैन',
-  role: 'Consultant Urologist & Endourologist',
+  role: 'Consultant Urologist, Renal Transplant, Robotic & Laser Surgeon',
   credentialsLine: 'MBBS · MS (Surgery) · MCh (Urology) · DNB (GU Surgery)',
   honorsLine: 'All India Gold Medallist',
-  rmcNumber: 'RMC 28060',
+  rmcNumber: 'RMC 28860 & 18675',
   practiceName: 'Dr. Pritesh Jain Urology Clinic',
   hospitalName: 'Preksha Hospital and IVF Centre',
   sisterClinic: {
@@ -103,9 +103,10 @@ export const doctor = {
   },
 
   metrics: [
+    { value: '15,000+', label: 'Successful Urological Surgeries' },
     { value: '4.9 / 5', label: '270 Google Reviews' },
     { value: '5.38M+', label: 'YouTube Education Views' },
-    { value: '23', label: 'Indexed Research Papers' },
+    { value: '50+', label: 'Indexed Research Papers' },
     { value: '₹500 / ₹700', label: 'Clinic OPD / Video Consult Fee' },
   ],
 
@@ -189,29 +190,22 @@ export const careerTimeline: TimelineEntry[] = [
     period: 'Distinction',
     title: 'DNB — Genitourinary Surgery',
     institution: 'National Board of Examinations',
-    detail: 'Super-specialty board qualification in genitourinary surgery with All India Gold Medal academic distinction.',
+    detail: 'Super-speciality board qualification in genitourinary surgery with All India Gold Medal academic distinction.',
     type: 'recognition',
   },
   {
     period: 'Joined Oct 2018',
-    title: 'Senior Resident — Urology',
-    institution: 'All India Institute of Medical Sciences (AIIMS), Jodhpur',
+    title: 'Urology Surgeon at AIIMS',
+    institution: 'All India Institute of Medical Sciences (AIIMS)',
     detail: 'General urology, uro-oncology, female urology, infertility & neuro-urology OPDs; laparoscopic & robot-assisted surgical exposure.',
     type: 'practice',
   },
   {
     period: '2015 — 2018',
-    title: 'MCh (Urology) & Senior Resident',
+    title: 'MCh Urology',
     institution: 'IPGMER, Kolkata (WBUHS)',
-    detail: 'Second highest marks (71%) in MCh Urology final exam 2018. Dissertation on HPV infection and chronic prostatitis symptoms.',
+    detail: 'Completed super-speciality MCh Urology training at one of India’s premier institutes. Dissertation on HPV infection and chronic prostatitis symptoms.',
     type: 'education',
-  },
-  {
-    period: 'Post-MS Tenure',
-    title: 'Senior Resident — General Surgery',
-    institution: 'JLN Medical College, Ajmer',
-    detail: 'Managed general surgery OPD, emergency operative duties, and undergraduate & postgraduate surgical teaching.',
-    type: 'practice',
   },
   {
     period: '2011 — 2014',

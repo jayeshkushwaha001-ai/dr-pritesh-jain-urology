@@ -21,14 +21,14 @@ const steps = [
   {
     num: '04',
     title: 'Signed Digital Prescription',
-    text: 'After the teleconsultation, eligible medical advice and prescription PDFs bearing Dr. Pritesh Jain’s credentials and RMC 28060 registration are shared.',
-  },
+    text: `After the teleconsultation, eligible medical advice and prescription PDFs bearing ${doctor.name}’s credentials and ${doctor.rmcNumber} registration are shared.`,
+     },
 ];
 ---
 
 <BaseLayout
   title={`Online Urology Video Consultation (${doctor.fees.videoDisplay}) | Dr. Pritesh Jain, Jodhpur`}
-  description={`Book an online video consultation (${doctor.fees.videoDisplay}) with MCh Urologist Dr. Pritesh Jain (RMC 28060) via UPI booking, Google Meet, and digital prescription. In-clinic OPD fee: ${doctor.fees.clinicDisplay}.`}
+  description={`Book an online video consultation (${doctor.fees.videoDisplay}) with MCh Urologist ${doctor.name} (${doctor.rmcNumber}) via UPI booking, Google Meet, and digital prescription. In-clinic OPD fee: ${doctor.fees.clinicDisplay}.`}
   breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Online Consultation', url: '/online-consultation/' }]}
 >
   <section class="bg-linen pt-14 md:pt-20 pb-24 px-5 md:px-10">
