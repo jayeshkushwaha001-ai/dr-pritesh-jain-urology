@@ -1,0 +1,132 @@
+{
+  "name": "Dr. Pritesh Jain",
+  "nameHi": "डॉ. प्रीतेश जैन",
+  "role": "Consultant Urologist, Renal Transplant, Robotic & Laser Surgeon",
+  "credentialsLine": "MBBS · MS (Surgery) · MCh (Urology) · DNB (GU Surgery)",
+  "honorsLine": "All India Gold Medallist",
+  "rmcNumber": "RMC 28860 & 18675",
+  "practiceName": "Dr. Pritesh Jain Urology Clinic",
+  "hospitalName": "Preksha Hospital and IVF Centre",
+  "sisterClinic": {
+    "doctor": "Dr. Preksha Jain",
+    "rmc": "RMC 32402",
+    "credentials": "MS (ObGy), Ex-AP Umaid Hospital, Fellow in Infertility & Endoscopy",
+    "note": "PCOS Wellness & IVF Centre"
+  },
+  "address": {
+    "line1": "Basement, Room No. 2, Plot No. 4, Pal Rd",
+    "landmark": "Near Reliance Fresh & Preksha Hospital, Shankar Nagar, Milkman Colony",
+    "city": "Jodhpur",
+    "state": "Rajasthan",
+    "pincode": "342003",
+    "plusCode": "7X5P+HM Jodhpur, Rajasthan",
+    "full": "Basement, Room No. 2, Plot No. 4, Pal Rd, near Reliance Fresh, Near Preksha Hospital, Shankar Nagar, Milkman Colony, Jodhpur, Rajasthan 342003",
+    "mapsQueryUrl": "https://www.google.com/maps/search/?api=1&query=Dr.+Pritesh+Jain+Urologist+Preksha+Hospital+Pal+Road+Jodhpur+342003",
+    "mapsEmbedUrl": "https://maps.google.com/maps?q=Preksha%20Hospital%20Plot%20No%204%20Pal%20Road%20Shankar%20Nagar%20Jodhpur%20342003&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    "geo": {
+      "lat": 26.265,
+      "lng": 72.99
+    }
+  },
+  "hours": {
+    "summary": "Mon–Sat: 9:00 AM – 3:00 PM & 5:00 PM – 7:30 PM · Sun: 9:00 AM – 3:00 PM",
+    "morning": "Mon–Sat: 9:00 AM – 3:00 PM",
+    "evening": "Mon–Sat: 5:00 PM – 7:30 PM",
+    "closed": "Sun: 9:00 AM – 3:00 PM (Morning only)",
+    "schemaSpecs": [
+      {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "09:00",
+        "closes": "15:00"
+      },
+      {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "17:00",
+        "closes": "19:30"
+      }
+    ]
+  },
+  "socials": {
+    "youtube": "https://www.youtube.com/@drpriteshjain",
+    "youtubeHandle": "@drpriteshjain",
+    "instagram": "https://www.instagram.com/uroandgyne/",
+    "instagramHandle": "@uroandgyne",
+    "googleReviewsUrl": "https://share.google/QO6g45tXqlBnDJjOa"
+  },
+  "images": {
+    "heroPortrait": "/images/dr-pritesh-jain-urologist-jodhpur.webp",
+    "consultScene": "/images/dr-pritesh-jain-urologist-jodhpur.webp",
+    "surgicalDetail": "/images/treatment-laparoscopy.webp",
+    "otPreksha": "/images/ot-preksha-hospital.webp",
+    "ogImage": "/images/dr-pritesh-jain-urologist-jodhpur.webp"
+  },
+  "metrics": [
+    {
+      "value": "15,000+",
+      "label": "Successful Urological Surgeries"
+    },
+    {
+      "value": "4.9 / 5",
+      "label": "270 Google Reviews"
+    },
+    {
+      "value": "5.38M+",
+      "label": "YouTube Education Views"
+    },
+    {
+      "value": "50+",
+      "label": "Indexed Research Papers"
+    },
+    {
+      "value": "₹500 / ₹700",
+      "label": "Clinic OPD / Video Consult Fee"
+    }
+  ],
+  "ratings": {
+    "googleScore": "4.9",
+    "googleCount": "270",
+    "justdialLabel": "JustDial",
+    "justdialScore": "4.8",
+    "justdialCount": "264",
+    "youtubeSubscribers": "6.83K",
+    "youtubeVideos": "225",
+    "youtubeViews": "5,388,177",
+    "instagramFollowers": "3,078",
+    "instagramPosts": "246",
+    "lgbtqFriendly": true
+  },
+  "fees": {
+    "clinic": 500,
+    "video": 700
+  },
+  "djStentGuide": {
+    "title": "DJ Stent Care Guide",
+    "titleHi": "डीजे स्टेंट देखभाल गाइड (PDF)",
+    "price": 199,
+    "deliveryNote": "Delivered manually on WhatsApp after checking your UPI payment screenshot."
+  },
+  "contact": {
+    "phoneDisplay": "088242 64532",
+    "whatsappNumber": "918824264532",
+    "email": ""
+  },
+  "onlineConsult": {
+    "upiId": "",
+    "preferredWindow": "Evening teleconsultation slots (by prior appointment)"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "timeline": [
+    {
+      "period": "Current Practice",
+      "title": "Consultant Urologist",
+      "institution": "Preksha Hospital & IVF Centre, Jodhpur",
+      "detail": "Dedicated OPD, endourology, kidney stone management, prostate care, and surgical follow-ups on Pal Road.",
+      "type": "practice"
+    },
+    {
+      "period": "Distinction",
+      "title": "DNB — Genitourinary Surgery",
+      "institution": "National Board of Examinations",
+      "detail": "Super-speciality board qualification in genitourinary surgery with All India Gold Medal academic distinction.",
+      "type": "recognition"
+    },
+    {
+      "period": "Joined Oct 2018",
+      "title": "Urology Surgeon at AIIMS",
+      "institution": "All India Institute of Medical Sciences (AIIMS)",
+      "detail": "General urology, uro-oncology, female urology, infertility & neuro-urology OPDs; laparoscopic & robot-assisted surgical exposure.",
+      "type": "practice"
+    },
+    {
+      "period": "2015 — 2018",
+      "title": "MCh Urology",
+      "institution": "IPGMER, Kolkata (WBUHS)",
+      "detail": "Completed super-speciality MCh Urology training at one of India’s premier institutes. Dissertation on HPV infection and chronic prostatitis symptoms.",
+      "type": "education"
+    },
+    {
+      "period": "2011 — 2014",
+      "title": "MS — General Surgery",
+      "institution": "JLN Medical College, Ajmer, Rajasthan",
+      "detail": "Core surgical training across elective, trauma, and emergency operative disciplines.",
+      "type": "education"
+    },
+    {
+      "period": "2004 — 2009",
+      "title": "MBBS",
+      "institution": "Dr. SN Medical College, Jodhpur, Rajasthan",
+      "detail": "Completed foundational medical education and 1-year rotatory internship (March 2009 – March 2010).",
+      "type": "education"
+    }
+  ]
+}

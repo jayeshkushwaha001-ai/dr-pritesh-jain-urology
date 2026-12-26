@@ -1,0 +1,71 @@
+{
+  "reviewSummary": {
+    "label": "Patient Feedback Summary · Google (4.9/5, 270 reviews) & JustDial (4.8/5, 264 reviews)",
+    "text": "Consistently appreciated across Jodhpur for humble behaviour, clear explanation before procedures, smooth recovery coordination, and supportive nursing staff."
+  },
+  "reviewTopics": [
+    {
+      "topic": "Kidney stone treatment",
+      "count": 20
+    },
+    {
+      "topic": "Doctor's behaviour",
+      "count": 9
+    },
+    {
+      "topic": "Stone surgery",
+      "count": 6
+    },
+    {
+      "topic": "Supportive staff",
+      "count": 5
+    },
+    {
+      "topic": "Prostate surgery",
+      "count": 3
+    },
+    {
+      "topic": "Kidney problem treatment",
+      "count": 3
+    },
+    {
+      "topic": "Laparoscopic surgery",
+      "count": 2
+    },
+    {
+      "topic": "Operation explanation",
+      "count": 2
+    },
+    {
+      "topic": "Cooperative doctor",
+      "count": 2
+    },
+    {
+      "topic": "Smooth procedure",
+      "count": 2
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Rakesh Singh",
+      "tag": "URSL & PCNL Surgery · Preksha Hospital",
+      "rating": 5,
+      "date": "Google Review",
+      "quote": "I had a very good experience at Preksha Hospital with Dr. Pritesh Jain. My father underwent both URSL and PCNL procedures under Dr. Jain’s care, and everything went smoothly and successfully."
+    },
+    {
+      "author": "Ranu Biyani",
+      "tag": "Kidney Stone Care",
+      "rating": 5,
+      "date": "Google Review",
+      "quote": "We had a wonderful experience with Dr. Pritesh Jain. He is an excellent urologist and kidney stone surgeon. He treated my sister with great care and professionalism — explaining everything clearly."
+    },
+    {
+      "author": "Suresh Rathore",
+      "tag": "OPD Consultation",
+      "rating": 5,
+      "date": "Google Review",
+      "quote": "Dr. Pritesh Jain is incredibly kind and attentive. I never felt rushed, and he listened to all my concerns, making me feel completely at ease throughout the treatment."
+    }
+  ]
+}

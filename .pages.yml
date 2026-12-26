@@ -1,0 +1,578 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: clinic_info
+    label: Clinic Info, Fees & Photos
+    type: file
+    path: src/data/cms/doctor.json
+    format: json
+    fields:
+      - name: name
+        label: Doctor Name (English)
+        type: string
+        required: true
+      - name: nameHi
+        label: Doctor Name (Hindi)
+        type: string
+      - name: role
+        label: Designation / Role
+        type: string
+        required: true
+      - name: credentialsLine
+        label: Degrees Line
+        type: string
+      - name: honorsLine
+        label: Honors Line
+        type: string
+      - name: rmcNumber
+        label: RMC Registration Number(s)
+        type: string
+      - name: practiceName
+        label: Clinic / Practice Name
+        type: string
+      - name: hospitalName
+        label: Hospital Name
+        type: string
+      - name: sisterClinic
+        label: Sister Clinic (Dr. Preksha Jain)
+        type: object
+        fields:
+          - name: doctor
+            label: Doctor Name
+            type: string
+          - name: rmc
+            label: RMC Number
+            type: string
+          - name: credentials
+            label: Credentials
+            type: string
+          - name: note
+            label: Centre Note
+            type: string
+      - name: fees
+        label: Consultation Fees (Numbers Only)
+        type: object
+        description: Just change the numbers — the ₹ symbol and online fee label update automatically.
+        fields:
+          - name: clinic
+            label: In-Clinic OPD Fee (₹)
+            type: number
+            required: true
+          - name: video
+            label: Online Video Consultation Fee (₹)
+            type: number
+            required: true
+      - name: djStentGuide
+        label: DJ Stent Care Guide (PDF)
+        type: object
+        fields:
+          - name: title
+            label: Title (English)
+            type: string
+          - name: titleHi
+            label: Title (Hindi)
+            type: string
+          - name: price
+            label: Price (₹)
+            type: number
+          - name: deliveryNote
+            label: Delivery Note
+            type: text
+      - name: contact
+        label: Phone, WhatsApp & Email
+        type: object
+        fields:
+          - name: phoneDisplay
+            label: Display Phone Number
+            type: string
+            description: Shown on website (e.g. 088242 64532). Call button updates automatically.
+          - name: whatsappNumber
+            label: WhatsApp Number (with 91)
+            type: string
+            description: Digits only, e.g. 918824264532. All booking buttons update automatically.
+          - name: email
+            label: Clinic Email (Optional)
+            type: string
+      - name: onlineConsult
+        label: Online Consultation Settings
+        type: object
+        fields:
+          - name: upiId
+            label: UPI ID (Optional)
+            type: string
+          - name: preferredWindow
+            label: Preferred Timing Note
+            type: string
+      - name: hours
+        label: OPD Timings
+        type: object
+        fields:
+          - name: summary
+            label: Summary Line
+            type: text
+          - name: morning
+            label: Morning Slot
+            type: string
+          - name: evening
+            label: Evening Slot
+            type: string
+          - name: closed
+            label: Sunday / Closed Line
+            type: string
+          - name: schemaSpecs
+            label: Google Opening Hours (Structured Data)
+            type: object
+            list: true
+            description: Matches timings shown on Google Search. Format opens/closes in 24h (e.g. 09:00, 19:30).
+            fields:
+              - name: days
+                label: Days
+                type: string
+                list: true
+              - name: opens
+                label: Opens (HH:MM)
+                type: string
+              - name: closes
+                label: Closes (HH:MM)
+                type: string
+      - name: address
+        label: Clinic Address & Map
+        type: object
+        fields:
+          - name: line1
+            label: Address Line 1
+            type: string
+          - name: landmark
+            label: Landmark / Area
+            type: string
+          - name: city
+            label: City
+            type: string
+          - name: state
+            label: State
+            type: string
+          - name: pincode
+            label: Pincode
+            type: string
+          - name: plusCode
+            label: Google Plus Code
+            type: string
+          - name: full
+            label: Full Address
+            type: text
+          - name: mapsQueryUrl
+            label: Google Maps Link
+            type: string
+          - name: mapsEmbedUrl
+            label: Google Maps Embed URL
+            type: text
+          - name: geo
+            label: Map Coordinates
+            type: object
+            fields:
+              - name: lat
+                label: Latitude
+                type: number
+              - name: lng
+                label: Longitude
+                type: number
+      - name: socials
+        label: Social Media Links
+        type: object
+        fields:
+          - name: youtube
+            label: YouTube Channel URL
+            type: string
+          - name: youtubeHandle
+            label: YouTube Handle
+            type: string
+          - name: instagram
+            label: Instagram URL
+            type: string
+          - name: instagramHandle
+            label: Instagram Handle
+            type: string
+          - name: googleReviewsUrl
+            label: Google Reviews Link
+            type: string
+      - name: images
+        label: Website Photos
+        type: object
+        description: Upload clean JPG/WebP images (keep under ~1 MB for fast loading).
+        fields:
+          - name: heroPortrait
+            label: Hero Doctor Portrait
+            type: image
+          - name: consultScene
+            label: Consultation Photo
+            type: image
+          - name: surgicalDetail
+            label: Surgical / Laparoscopy Photo
+            type: image
+          - name: otPreksha
+            label: Preksha Hospital OT Photo
+            type: image
+          - name: ogImage
+            label: WhatsApp / Google Share Preview Image
+            type: image
+      - name: metrics
+        label: Homepage Highlight Stats
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: Stat Value (e.g. 15,000+)
+            type: string
+            required: true
+          - name: label
+            label: Stat Label
+            type: string
+            required: true
+      - name: ratings
+        label: Google, JustDial & Social Counts
+        type: object
+        fields:
+          - name: googleScore
+            label: Google Rating (e.g. 4.9)
+            type: string
+          - name: googleCount
+            label: Google Review Count (e.g. 270)
+            type: string
+          - name: justdialLabel
+            label: JustDial Label
+            type: string
+          - name: justdialScore
+            label: JustDial Rating
+            type: string
+          - name: justdialCount
+            label: JustDial Review Count
+            type: string
+          - name: youtubeSubscribers
+            label: YouTube Subscribers
+            type: string
+          - name: youtubeVideos
+            label: YouTube Video Count
+            type: string
+          - name: youtubeViews
+            label: YouTube Total Views
+            type: string
+          - name: instagramFollowers
+            label: Instagram Followers
+            type: string
+          - name: instagramPosts
+            label: Instagram Posts
+            type: string
+          - name: lgbtqFriendly
+            label: LGBTQ+ Friendly Badge
+            type: boolean
+            default: true
+
+  - name: reviews
+    label: Patient Reviews
+    type: file
+    path: src/data/cms/reviews.json
+    format: json
+    fields:
+      - name: reviewSummary
+        label: Feedback Summary Banner
+        type: object
+        fields:
+          - name: label
+            label: Summary Label
+            type: string
+          - name: text
+            label: Summary Text
+            type: text
+      - name: reviewTopics
+        label: Review Topic Tags
+        type: object
+        list: true
+        fields:
+          - name: topic
+            label: Topic Name
+            type: string
+            required: true
+          - name: count
+            label: Mentions Count
+            type: number
+            required: true
+      - name: reviews
+        label: Featured Patient Reviews
+        type: object
+        list: true
+        fields:
+          - name: author
+            label: Patient Name
+            type: string
+            required: true
+          - name: tag
+            label: Treatment / Tag
+            type: string
+          - name: rating
+            label: Star Rating (1–5)
+            type: number
+            default: 5
+          - name: date
+            label: Source / Date Label
+            type: string
+            default: Google Review
+          - name: quote
+            label: Review Text
+            type: text
+            required: true
+
+  - name: videos
+    label: Videos & Reels
+    type: file
+    path: src/data/cms/videos.json
+    format: json
+    fields:
+      - name: videos
+        label: Video List
+        type: object
+        list: true
+        description: Add, reorder, or remove YouTube Shorts, YouTube videos, or Instagram Reels.
+        fields:
+          - name: id
+            label: Short ID (no spaces)
+            type: string
+            description: Example: stone-prevention-tips
+          - name: title
+            label: Title (English)
+            type: string
+            required: true
+          - name: titleHi
+            label: Title (Hindi, Optional)
+            type: string
+          - name: category
+            label: Category
+            type: select
+            required: true
+            options:
+              values:
+                - Kidney Stone
+                - Prostate & Urine
+                - Surgery & Stents
+                - Urethra & Men
+          - name: duration
+            label: Duration (e.g. 01:15)
+            type: string
+          - name: platform
+            label: Platform
+            type: select
+            required: true
+            options:
+              values:
+                - YouTube Short
+                - YouTube
+                - Instagram Reel
+          - name: url
+            label: Video URL
+            type: string
+            required: true
+          - name: isShort
+            label: Vertical Short / Reel?
+            type: boolean
+            default: true
+          - name: summary
+            label: Short Summary
+            type: text
+          - name: thumb
+            label: Thumbnail Image (Optional)
+            type: image
+            description: Leave blank for YouTube Shorts if auto-thumbnail is used; upload a cover photo for Instagram Reels.
+
+  - name: career
+    label: Career Timeline
+    type: file
+    path: src/data/cms/career.json
+    format: json
+    fields:
+      - name: timeline
+        label: Experience & Education Entries
+        type: object
+        list: true
+        fields:
+          - name: period
+            label: Period / Year
+            type: string
+            required: true
+          - name: title
+            label: Title / Degree
+            type: string
+            required: true
+          - name: institution
+            label: Institution / Hospital
+            type: string
+            required: true
+          - name: detail
+            label: Description
+            type: text
+          - name: type
+            label: Entry Type
+            type: select
+            required: true
+            options:
+              values:
+                - practice
+                - education
+                - recognition
+
+  - name: publications
+    label: Publications & Awards
+    type: file
+    path: src/data/cms/publications.json
+    format: json
+    fields:
+      - name: publications
+        label: Research Publications
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Paper Number (Optional)
+            type: number
+          - name: authors
+            label: Authors
+            type: string
+            required: true
+          - name: title
+            label: Paper Title
+            type: text
+            required: true
+          - name: journal
+            label: Journal / DOI Citation
+            type: text
+            required: true
+          - name: year
+            label: Year
+            type: string
+            required: true
+          - name: category
+            label: Category
+            type: select
+            required: true
+            options:
+              values:
+                - Laparoscopy & Stones
+                - Female & Obs-Gyne
+                - Oncology & Rare Cases
+                - Transplant & Reconstruction
+          - name: featured
+            label: Highlight as Featured?
+            type: boolean
+            default: false
+      - name: awards
+        label: Awards & Workshops
+        type: object
+        list: true
+        fields:
+          - name: year
+            label: Year
+            type: string
+            required: true
+          - name: title
+            label: Award / Workshop Title
+            type: string
+            required: true
+          - name: body
+            label: Details
+            type: text
+      - name: presentations
+        label: Conference Presentations
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Type (e.g. Podium Presentation)
+            type: string
+          - name: event
+            label: Conference & Year
+            type: string
+          - name: title
+            label: Presentation Title
+            type: text
+          - name: authors
+            label: Authors
+            type: string
+
+  - name: treatments
+    label: Treatment Pages & FAQs
+    type: file
+    path: src/data/cms/treatments.json
+    format: json
+    fields:
+      - name: treatments
+        label: Treatment Guides
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: Page URL Slug (Do NOT change existing)
+            type: string
+            required: true
+            description: Changing an existing slug breaks live links and Google rankings.
+          - name: index
+            label: Display Index (e.g. 01)
+            type: string
+          - name: shortTitle
+            label: Short Card Title
+            type: string
+            required: true
+          - name: title
+            label: Full Page Heading
+            type: string
+            required: true
+          - name: seoTitle
+            label: Google SEO Title
+            type: string
+          - name: seoDescription
+            label: Google SEO Description
+            type: text
+          - name: tags
+            label: Short Tags Line
+            type: string
+          - name: symptomTeaser
+            label: Symptom Teaser
+            type: text
+          - name: lead
+            label: Intro Lead Line
+            type: text
+          - name: overview
+            label: Overview Paragraphs
+            type: text
+            list: true
+          - name: whenToConsult
+            label: When to Consult (Bullets)
+            type: string
+            list: true
+          - name: procedures
+            label: Procedures List
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Procedure Name
+                type: string
+                required: true
+              - name: detail
+                label: Procedure Details
+                type: text
+          - name: approachNote
+            label: Approach Note
+            type: text
+          - name: faqs
+            label: FAQs (Hindi / English)
+            type: object
+            list: true
+            fields:
+              - name: question
+                label: Question
+                type: text
+                required: true
+              - name: answer
+                label: Answer
+                type: text
+                required: true
