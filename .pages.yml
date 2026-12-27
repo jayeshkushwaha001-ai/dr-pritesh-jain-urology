@@ -525,6 +525,10 @@ content:
             label: Full Page Heading
             type: string
             required: true
+          - name: image
+            label: Card & Preview Photo
+            type: image
+            description: Optional photo shown on homepage treatment card and preview.
           - name: seoTitle
             label: Google SEO Title
             type: string

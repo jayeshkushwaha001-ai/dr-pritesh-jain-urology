@@ -10,6 +10,7 @@ export interface TreatmentPage {
   index: string;
   shortTitle: string;
   title: string;
+  image?: string;
   seoTitle: string;
   seoDescription: string;
   tags: string;
