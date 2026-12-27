@@ -338,7 +338,7 @@ content:
           - name: id
             label: Short ID (no spaces)
             type: string
-            description: Example: stone-prevention-tips
+            description: "Example: stone-prevention-tips"
           - name: title
             label: Title (English)
             type: string
