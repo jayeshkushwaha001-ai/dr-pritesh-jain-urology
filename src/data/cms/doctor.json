@@ -13,20 +13,22 @@
     "credentials": "MS (ObGy), Ex-AP Umaid Hospital, Fellow in Infertility & Endoscopy",
     "note": "PCOS Wellness & IVF Centre"
   },
-  "address": {
-    "line1": "Basement, Room No. 2, Plot No. 4, Pal Rd",
-    "landmark": "Near Reliance Fresh & Preksha Hospital, Shankar Nagar, Milkman Colony",
-    "city": "Jodhpur",
-    "state": "Rajasthan",
-    "pincode": "342003",
-    "plusCode": "7X5P+HM Jodhpur, Rajasthan",
-    "full": "Basement, Room No. 2, Plot No. 4, Pal Rd, near Reliance Fresh, Near Preksha Hospital, Shankar Nagar, Milkman Colony, Jodhpur, Rajasthan 342003",
-    "mapsQueryUrl": "https://www.google.com/maps/search/?api=1&query=Dr.+Pritesh+Jain+Urologist+Preksha+Hospital+Pal+Road+Jodhpur+342003",
-    "mapsEmbedUrl": "https://maps.google.com/maps?q=Preksha%20Hospital%20Plot%20No%204%20Pal%20Road%20Shankar%20Nagar%20Jodhpur%20342003&t=&z=16&ie=UTF8&iwloc=&output=embed",
-    "geo": {
-      "lat": 26.265,
-      "lng": 72.99
-    }
+  "fees": {
+    "clinic": 5000,
+    "video": 700
+  },
+  "djStentGuide": {
+    "title": "DJ Stent Care Guide",
+    "titleHi": "डीजे स्टेंट देखभाल गाइड (PDF)",
+    "price": 199,
+    "deliveryNote": "Delivered manually on WhatsApp after checking your UPI payment screenshot."
+  },
+  "contact": {
+    "phoneDisplay": "088242 64532",
+    "whatsappNumber": "918824264532"
+  },
+  "onlineConsult": {
+    "preferredWindow": "Evening teleconsultation slots (by prior appointment)"
   },
   "hours": {
     "summary": "Mon–Sat: 9:00 AM – 3:00 PM & 5:00 PM – 7:30 PM · Sun: 9:00 AM – 3:00 PM",
@@ -60,6 +62,21 @@
         "closes": "19:30"
       }
     ]
+  },
+  "address": {
+    "line1": "Basement, Room No. 2, Plot No. 4, Pal Rd",
+    "landmark": "Near Reliance Fresh & Preksha Hospital, Shankar Nagar, Milkman Colony",
+    "city": "Jodhpur",
+    "state": "Rajasthan",
+    "pincode": "342003",
+    "plusCode": "7X5P+HM Jodhpur, Rajasthan",
+    "full": "Basement, Room No. 2, Plot No. 4, Pal Rd, near Reliance Fresh, Near Preksha Hospital, Shankar Nagar, Milkman Colony, Jodhpur, Rajasthan 342003",
+    "mapsQueryUrl": "https://www.google.com/maps/search/?api=1&query=Dr.+Pritesh+Jain+Urologist+Preksha+Hospital+Pal+Road+Jodhpur+342003",
+    "mapsEmbedUrl": "https://maps.google.com/maps?q=Preksha%20Hospital%20Plot%20No%204%20Pal%20Road%20Shankar%20Nagar%20Jodhpur%20342003&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    "geo": {
+      "lat": 26.265,
+      "lng": 72.99
+    }
   },
   "socials": {
     "youtube": "https://www.youtube.com/@drpriteshjain",
@@ -109,24 +126,5 @@
     "instagramFollowers": "3,078",
     "instagramPosts": "246",
     "lgbtqFriendly": true
-  },
-  "fees": {
-    "clinic": 500,
-    "video": 700
-  },
-  "djStentGuide": {
-    "title": "DJ Stent Care Guide",
-    "titleHi": "डीजे स्टेंट देखभाल गाइड (PDF)",
-    "price": 199,
-    "deliveryNote": "Delivered manually on WhatsApp after checking your UPI payment screenshot."
-  },
-  "contact": {
-    "phoneDisplay": "088242 64532",
-    "whatsappNumber": "918824264532",
-    "email": ""
-  },
-  "onlineConsult": {
-    "upiId": "",
-    "preferredWindow": "Evening teleconsultation slots (by prior appointment)"
   }
 }
